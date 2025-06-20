@@ -1,0 +1,141 @@
+* {
+  padding: 0px;
+  margin: 0px;
+  border: none;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  /* Links */
+
+  a,
+  a:link,
+  a:visited {
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: none;
+  }
+
+  /* Common */
+
+  aside,
+  nav,
+  footer,
+  header,
+  section,
+  main {
+    display: block;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -ms-overflow-style: none;
+  }
+  main {
+    height: calc(
+      100vh - 230px
+    ); /* 200px is the height of the header and footer */
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p {
+    margin-top: 20px;
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+  }
+  p {
+    text-align: justify;
+  }
+  ul,
+  ul li {
+    list-style: none;
+  }
+
+  img {
+    vertical-align: top;
+  }
+
+  img,
+  svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  address {
+    font-style: normal;
+  }
+
+  /* Form */
+
+  input,
+  textarea,
+  button,
+  select {
+    color: inherit;
+    background-color: transparent;
+    box-sizing: border-box;
+    vertical-align: bottom;
+  }
+  textarea::-webkit-scrollbar {
+    display: none; /* Прячем полосу прокрутки */
+  }
+
+  input::-ms-clear {
+    display: none;
+  }
+
+  button,
+  input[type="submit"] {
+    display: inline-block;
+    box-shadow: none;
+    background-color: transparent;
+    background: none;
+    cursor: pointer;
+  }
+
+  button {
+    padding-right: 25px;
+    padding-left: 25px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  input:focus,
+  input:active,
+  button:focus,
+  button:active,
+  textarea {
+    outline: none;
+  }
+
+  button::-moz-focus-inner {
+    padding: 0;
+    border: 0;
+  }
+
+  label {
+    cursor: pointer;
+  }
+
+  legend {
+    display: block;
+  }
+
+  font-family: Arial, Helvetica, sans-serif;
+}

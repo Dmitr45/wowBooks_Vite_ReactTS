@@ -2,8 +2,6 @@ import styles from "./styles.module.scss";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { doSignInWithEmailAndPassword } from "./auth";
 import { useEffect, useState } from "react";
-import { useAppContext } from "../../context/ContextProvider";
-import { togglePageActiveType, toggleMessageType } from "../../context/types";
 
 interface IFormInput {
   login: string;
@@ -14,25 +12,14 @@ export function LoginForm() {
   // useForm ============================================================================
   const { register, handleSubmit } = useForm<IFormInput>();
   const [isSingningIn, setIsSingningIn] = useState<boolean>(false); // отправлен ли запрос на авторизацию
-  const {
-    toggleMessage,
-  }: {
-    togglePageActive: togglePageActiveType;
-    toggleMessage: toggleMessageType;
-  } = useAppContext();
 
   const onSubmit: SubmitHandler<IFormInput> = async (data) => {
     if (!isSingningIn) {
       try {
         setIsSingningIn(true);
         await doSignInWithEmailAndPassword(data.login, data.password);
-        toggleMessage({
-          type: "success",
-          message: "You have successfully logged in " + data.login,
-        });
       } catch (err) {
         console.log("Ошибка авторизации: " + err);
-        toggleMessage({ type: "error", message: String(err) });
       }
     }
   };

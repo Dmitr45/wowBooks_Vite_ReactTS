@@ -5,8 +5,6 @@ import {
   doSignInWithEmailAndPassword,
 } from "./auth";
 import { useState, useEffect } from "react";
-import { useAppContext } from "../../context/ContextProvider";
-import { togglePageActiveType, toggleMessageType } from "../../context/types";
 
 interface IFormInput {
   login: string;
@@ -18,38 +16,15 @@ export function RegistrationForm() {
   // useForm ============================================================================
   const { register, handleSubmit } = useForm<IFormInput>();
   const [isSingningIn, setIsSingningIn] = useState<boolean>(false); // отправлен ли запрос на авторизацию
-  const {
-    togglePageActive,
-    toggleMessage,
-  }: {
-    togglePageActive: togglePageActiveType;
-    toggleMessage: toggleMessageType;
-  } = useAppContext();
 
   const onSubmit: SubmitHandler<IFormInput> = async (data) => {
-    if (data.password !== data.password2) {
-      toggleMessage({
-        type: "error",
-        message: String("Passwords don't match"),
-      });
-    }
     if (!isSingningIn && data.password === data.password2) {
       setIsSingningIn(true);
       try {
         await doCreateUserWithEmailAndPassword(data.login, data.password);
         await doSignInWithEmailAndPassword(data.login, data.password);
-        togglePageActive(4);
-        toggleMessage({
-          type: "success",
-          message:
-            "Registration: You have successfully logged in " + data.login,
-        });
       } catch (err) {
         console.log("Registration: " + err);
-        toggleMessage({
-          type: "error",
-          message: String(err),
-        });
       }
     }
   };

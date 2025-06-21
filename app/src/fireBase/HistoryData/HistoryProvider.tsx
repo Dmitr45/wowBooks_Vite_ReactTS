@@ -3,7 +3,7 @@ import { IRouteMap } from "./types.ts"; // Импортируем интерфе
 import { useAppContext } from "../../context/ContextProvider";
 
 import { userIType } from "../UsersProfileData/types";
-import { togglePageActiveType, lastSeriesType } from "../../context/types";
+import { togglePageActiveType } from "../../context/types";
 import { collection, getDocs } from "firebase/firestore";
 import { dataFireBase } from "../index";
 import { docSelection } from "../functions/funcDocSelection";
@@ -21,14 +21,12 @@ export function HistoryProvider({ children }) {
   const {
     currentUser,
     userLoggedIn,
-    lastSeries,
   }: //togglePageActive,
   {
     userLoggedIn: boolean;
     userData: userIType;
     currentUser: any;
     togglePageActive: togglePageActiveType;
-    lastSeries: lastSeriesType;
   } = useAppContext();
 
   // создадим контекст истории
@@ -64,7 +62,7 @@ export function HistoryProvider({ children }) {
     } else {
       console.log("Вы не авторизованы");
     }
-  }, [userLoggedIn, currentUser, lastSeries]);
+  }, [userLoggedIn, currentUser]);
 
   const value = {
     historyArr,

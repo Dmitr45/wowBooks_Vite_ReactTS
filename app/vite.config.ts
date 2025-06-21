@@ -25,14 +25,14 @@ const manifest: Partial<ManifestOptions> | false = {
       sizes: "1712x966",
       form_factor: "wide",
       type: "image/png",
-      label: "Main desktop screen of WoW Books app",
+      label: "Main desktop screen of Books app",
     },
     {
       src: "/screenshots/mobile.png",
       sizes: "257x438",
       form_factor: "narrow",
       type: "image/png",
-      label: "Main mobile screen of WoW Books app",
+      label: "Main mobile screen of Books app",
     },
   ],
   orientation: "portrait",
@@ -43,9 +43,9 @@ const manifest: Partial<ManifestOptions> | false = {
   name: "WoW Books - World of Words Books in the app",
   short_name: "WoW Books",
   id: "/",
-  start_url: "https://elisalab.ru/",
-  scope: "https://elisalab.ru/",
-  description: "World of Words books and Marketplace",
+  start_url: "http://books.pletnevd.com/",
+  scope: "http://books.pletnevd.com/",
+  description: "Books and Marketplace",
 };
 
 // https://vite.dev/config/

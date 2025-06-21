@@ -2,7 +2,6 @@ import style from "../styles.module.scss";
 import { useAppContext } from "../../context/ContextProvider";
 import { themeActiveType } from "../../context/types";
 //import { upperText } from "../../api/upperText/";
-import { getStandardMethods } from "../../fireBase/MethodsData/methods";
 export function Test() {
   const { themeActive }: { themeActive: themeActiveType } = useAppContext();
 
@@ -10,15 +9,12 @@ export function Test() {
     <div className={style.page + " " + themeActive.page}>
       <div className={style.logo}>
         <div className={themeActive.logo}>
-          T<span>est</span>
+          Wow<span>Books</span>
         </div>
-        <button
-          onClick={() => {
-            getStandardMethods();
-          }}
-        >
-          ---Request---
-        </button>
+      </div>
+      <div style={{ color: "#fff" }}>|</div>
+      <div className={themeActive.podLogo}>
+        Books and Marketplace in development, please wait!
       </div>
     </div>
   );

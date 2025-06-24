@@ -1,0 +1,61 @@
+.readerContainer {
+  margin: 0 auto;
+  position: relative;
+  width: 1440px;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+
+  @media screen and (max-width: 1440px) {
+    width: 1180px;
+  }
+  @media screen and (max-width: 1180px) {
+    width: 960px;
+  }
+  @media screen and (max-width: 960px) {
+    width: 768px;
+  }
+  @media screen and (max-width: 768px) {
+    width: 100%;
+    min-width: 200px;
+  }
+}
+.readerHeader {
+  margin: 0 auto;
+  width: 90%;
+  flex: 0 0 83px;
+  background: radial-gradient(
+    76.09% 100% at 50% 0,
+    rgba(57, 33, 48, 0.5) 0,
+    rgba(23, 6, 18, 0.5) 100%
+  );
+  border-right: 2px solid #634357;
+  border-bottom: 2px solid #634357;
+  border-left: 2px solid #634357;
+  backdrop-filter: blur(6.8px);
+  border-bottom-right-radius: 1.75rem;
+  border-bottom-left-radius: 1.75rem;
+}
+.readerContent {
+  margin: 0 auto;
+  width: 90%;
+  flex: 1 1 auto;
+}
+.readerFooter {
+  margin: 0 auto;
+  width: 90%;
+  flex: 0 0 96px;
+  background: radial-gradient(
+    76.09% 100% at 50% 0,
+    rgba(57, 33, 48, 0.5) 0,
+    rgba(23, 6, 18, 0.5) 100%
+  );
+  border-right: 2px solid #634357;
+  border-top: 2px solid #634357;
+  border-left: 2px solid #634357;
+  backdrop-filter: blur(6.8px);
+  border-top-right-radius: 1.75rem;
+  border-top-left-radius: 1.75rem;
+}

@@ -1,8 +1,30 @@
+.button {
+  width: 38px;
+  height: 38px;
+  border: 1.5px solid #714a63;
+  border-radius: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  justify-items: center;
+  cursor: pointer;
+}
+
+.textBackground {
+  color: transparent;
+  background-image: linear-gradient(180deg, #f1c4e2 0%, #af809f 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
 .readerContainer {
+  position: relative;
   margin: 0 auto;
   position: relative;
   width: 1440px;
   height: 100%;
+  padding-left: 27px;
+  padding-right: 27px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -23,14 +45,20 @@
   }
 }
 .readerHeader {
-  margin: 0 auto;
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  z-index: 1000;
+  top: 0;
+  left: 0;
   width: 90%;
-  flex: 0 0 83px;
+  height: 83px;
   background: radial-gradient(
     76.09% 100% at 50% 0,
     rgba(57, 33, 48, 0.5) 0,
     rgba(23, 6, 18, 0.5) 100%
   );
+  backdrop-filter: blur(6.8px);
   border-right: 2px solid #634357;
   border-bottom: 2px solid #634357;
   border-left: 2px solid #634357;
@@ -44,18 +72,62 @@
   flex: 1 1 auto;
 }
 .readerFooter {
+  position: absolute;
+  z-index: 1000;
+  bottom: 0;
   margin: 0 auto;
   width: 90%;
-  flex: 0 0 96px;
+  height: 96px;
+  padding-left: 68px;
+  padding-right: 68px;
   background: radial-gradient(
     76.09% 100% at 50% 0,
     rgba(57, 33, 48, 0.5) 0,
     rgba(23, 6, 18, 0.5) 100%
   );
+  backdrop-filter: blur(6.8px);
   border-right: 2px solid #634357;
   border-top: 2px solid #634357;
   border-left: 2px solid #634357;
   backdrop-filter: blur(6.8px);
   border-top-right-radius: 1.75rem;
   border-top-left-radius: 1.75rem;
+}
+
+.modalSetting {
+  position: relative;
+  top: 92.5px;
+  left: 300px;
+  width: 352px;
+  height: 289px;
+  border: 2px #21151d solid;
+  border-radius: 33px;
+  background: radial-gradient(
+    76.09% 100% at 50% 0,
+    rgba(57, 33, 48, 0.5) 0,
+    rgba(23, 6, 18, 0.5) 100%
+  );
+  backdrop-filter: blur(6.8px);
+  &:focus {
+    outline: none !important;
+  }
+}
+.overlayModal {
+  background: radial-gradient(
+    76.09% 100% at 50% 0,
+    rgba(57, 33, 48, 0.5) 0,
+    rgba(23, 6, 18, 0.5) 100%
+  );
+
+  backdrop-filter: blur(6.8px);
+  position: fixed;
+  top: 0px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  &:focus {
+    border: 2px #21151d solid;
+    outline: none !important;
+  }
 }

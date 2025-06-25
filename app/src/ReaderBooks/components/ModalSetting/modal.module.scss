@@ -1,0 +1,50 @@
+.modalContainer {
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  border: 2px solid #634357;
+  border-radius: 33px;
+  width: calc(100% - 2px);
+  height: calc(100% - 2px);
+  padding-top: 22px;
+  padding-bottom: 22px;
+  padding-left: 25px;
+  padding-right: 25px;
+}
+
+.button {
+  width: 38px;
+  height: 38px;
+  border: 2px solid #714a63;
+  border-radius: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  justify-items: center;
+  cursor: pointer;
+}
+
+.themeButton {
+  width: 38px;
+  height: 38px;
+  border: 2px solid #714a63;
+  border-radius: 7px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  justify-items: center;
+  cursor: pointer;
+}
+
+.textBackground {
+  color: transparent;
+  background-image: linear-gradient(180deg, #f1c4e2 0%, #af809f 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.settingTheme {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+}

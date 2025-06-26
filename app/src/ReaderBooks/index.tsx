@@ -2,6 +2,7 @@ import { useState } from "react";
 import Modal from "react-modal";
 import style from "./reader.module.scss";
 import { useInterface } from "./store/storeInterface";
+import { Reader } from "./components/ReactReader";
 import {
   SettingsIcon,
   BeckIcon,
@@ -64,11 +65,9 @@ export function ReaderBooks() {
           </Modal>
         </div>
       </div>
-
       <div className={style.readerContent}>
-        Wow<span>Books</span>
+        <Reader />
       </div>
-
       <div className={style.readerFooter}>
         Books and Marketplace in development, please wait!
       </div>

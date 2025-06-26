@@ -6,7 +6,7 @@ interface ITheme {
   background: string;
 }
 
-interface storeInterface {
+export interface IStoreInterface {
   storeThemeArr: ITheme[];
   storeFont: "montserrat" | "antic";
   setStoreFont: (font: string) => void;
@@ -48,6 +48,6 @@ export const useInterface = create(
       storeTheme: "a",
       setStoreTheme: (theme: number) => set({ storeTheme: theme }),
       storeFontSize: 16,
-      setStoreFontSize: (size: number) => set({ storeSizeFont: size }),
-    } as storeInterface)
+      setStoreFontSize: (size: number) => set(() => ({ storeSizeFont: size })),
+    } as IStoreInterface)
 );

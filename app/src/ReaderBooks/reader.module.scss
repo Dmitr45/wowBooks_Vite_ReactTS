@@ -45,14 +45,14 @@
   }
 }
 .readerHeader {
-  position: relative;
+  flex: 0 0 83px;
   display: flex;
   flex-direction: row;
-  z-index: 1000;
+  z-index: 200;
   top: 0;
   left: 0;
-  width: 90%;
-  height: 83px;
+  width: 1388px;
+
   background: radial-gradient(
     76.09% 100% at 50% 0,
     rgba(57, 33, 48, 0.5) 0,
@@ -67,17 +67,15 @@
   border-bottom-left-radius: 1.75rem;
 }
 .readerContent {
+  flex: 1 1 300px;
   margin: 0 auto;
-  width: 90%;
-  flex: 1 1 auto;
+  width: 796px;
+  z-index: 0;
 }
 .readerFooter {
-  position: absolute;
+  flex: 0 0 96px;
   z-index: 1000;
-  bottom: 0;
-  margin: 0 auto;
-  width: 90%;
-  height: 96px;
+  width: 1388px;
   padding-left: 68px;
   padding-right: 68px;
   background: radial-gradient(
@@ -85,7 +83,7 @@
     rgba(57, 33, 48, 0.5) 0,
     rgba(23, 6, 18, 0.5) 100%
   );
-  backdrop-filter: blur(6.8px);
+
   border-right: 2px solid #634357;
   border-top: 2px solid #634357;
   border-left: 2px solid #634357;
@@ -100,6 +98,7 @@
   left: 300px;
   width: 352px;
   height: 289px;
+  z-index: 1000;
   border: 2px #21151d solid;
   border-radius: 33px;
   background: radial-gradient(

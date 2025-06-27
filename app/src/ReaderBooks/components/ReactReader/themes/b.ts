@@ -1,6 +1,7 @@
-import { ReactReaderStyle, IReactReaderStyle } from "react-reader";
+import { ReactReaderStyle } from "react-reader";
+import { ThemeType } from "../";
 
-export const B_Theme: IReactReaderStyle = {
+export const B_Theme: ThemeType = {
   ...ReactReaderStyle,
   arrow: {
     ...ReactReaderStyle.arrow,
@@ -35,4 +36,6 @@ export const B_Theme: IReactReaderStyle = {
     ...ReactReaderStyle.tocButton,
     color: "white",
   },
+  baseColor: "#fff",
+  baseBackground: "#3D2736",
 };

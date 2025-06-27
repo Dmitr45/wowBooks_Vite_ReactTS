@@ -1,8 +1,6 @@
-import { useState, useRef, useEffect } from "react";
-import { ReactReader, ReactReaderStyle, IReactReaderStyle } from "react-reader";
+import { useState, useRef } from "react";
+import { ReactReader, IReactReaderStyle } from "react-reader";
 import { type Rendition } from "epubjs";
-import { ThemesObj } from "./themes/themes";
-import { useInterface, IStoreInterface } from "../../store/storeInterface";
 
 //   const themes = rendition.themes;
 //   switch (theme) {
@@ -110,33 +108,39 @@ import { useInterface, IStoreInterface } from "../../store/storeInterface";
 //     color: "white",
 //   },
 // };
-type ThemeType = IReactReaderStyle & {
+export type ThemeType = IReactReaderStyle & {
   baseColor: string;
+  baseBackground: string;
 };
 
-export function Reader() {
+interface IReaderInit {
+  book: string;
+  theme: ThemeType;
+  size: number;
+  location: number;
+  color: string;
+}
+
+export function Reader(readerInit: IReaderInit) {
   const [location, setLocation] = useState<string | number>(1);
   const rendition = useRef<Rendition | undefined>(undefined);
-  const [themeNow, setThemeNow] = useState<ThemeType>(ThemesObj.a);
-  const [sizeNow, setSizeNow] = useState<number>(16);
-  //@ts-expect-error &&&
-  const { storeFontSize }: { storeFontSize: IStoreInterface } = useInterface();
-
-  useEffect(() => {
-    setSizeNow(Number(storeFontSize));
-  }, [storeFontSize]);
 
   return (
-    <div style={{ height: "100%" }}>
+    <div
+      style={{
+        height: "100%",
+        backgroundColor: readerInit.theme.baseBackground,
+      }}
+    >
       <ReactReader
-        url="/books/Upravlenie_Haosom.epub"
-        location={location}
+        url={readerInit.book}
+        location={readerInit.location}
         locationChanged={(loc: string) => setLocation(loc)}
-        readerStyles={themeNow}
+        readerStyles={readerInit.theme}
         getRendition={(_rendition) => {
           rendition.current = _rendition;
-          rendition.current.themes.fontSize(sizeNow + "px");
-          rendition.current.themes.override("color", themeNow.baseColor);
+          rendition.current.themes.fontSize(readerInit.size + "px");
+          rendition.current.themes.override("color", readerInit.color);
         }}
       />
     </div>

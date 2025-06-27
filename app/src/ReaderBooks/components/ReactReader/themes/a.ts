@@ -1,43 +1,41 @@
-import { ReactReaderStyle, IReactReaderStyle } from "react-reader";
-
-type ThemeType = IReactReaderStyle & {
-  baseColor: string;
-};
+import { ReactReaderStyle } from "react-reader";
+import { ThemeType } from "../";
 
 export const A_Theme: ThemeType = {
   ...ReactReaderStyle,
   arrow: {
     ...ReactReaderStyle.arrow,
-    color: "#7A4D6A",
+    color: "#fff",
   },
   arrowHover: {
     ...ReactReaderStyle.arrowHover,
-    color: "#7A4D6A",
+    color: "#fff",
   },
   readerArea: {
     ...ReactReaderStyle.readerArea,
-    backgroundColor: "#3D2736",
+    backgroundColor: "#000",
     transition: undefined,
   },
   titleArea: {
     ...ReactReaderStyle.titleArea,
-    color: "#7A4D6A",
+    color: "#fff",
   },
   tocArea: {
     ...ReactReaderStyle.tocArea,
-    background: "#3D2736",
+    background: "#000",
   },
   tocButtonExpanded: {
     ...ReactReaderStyle.tocButtonExpanded,
-    background: "#3D2736",
+    background: "#000",
   },
   tocButtonBar: {
     ...ReactReaderStyle.tocButtonBar,
-    background: "#7A4D6A",
+    background: "#fff",
   },
   tocButton: {
     ...ReactReaderStyle.tocButton,
-    color: "#7A4D6A",
+    color: "#fff",
   },
   baseColor: "#fff",
+  baseBackground: "#000",
 };

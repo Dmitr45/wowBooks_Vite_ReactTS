@@ -1,53 +1,40 @@
 import { create } from "zustand";
-
-interface ITheme {
-  name: string;
-  color: string;
-  background: string;
-}
+import { ThemesObj } from "../components/ReactReader/themes/themes";
 
 export interface IStoreInterface {
-  storeThemeArr: ITheme[];
   storeFont: "montserrat" | "antic";
   setStoreFont: (font: string) => void;
   storeTheme: "a" | "b" | "c" | "d";
   setStoreTheme: (theme: number) => void;
   storeFontSize: number;
   setStoreFontSize: (size: number) => void;
+  incrementSize: () => void;
+  decrementSize: () => void;
+  isFullScreen: boolean;
+  toggleScreen: () => void;
 }
-
-const themesArr: ITheme[] = [
-  {
-    name: "a",
-    color: "#fff",
-    background: "#513748",
-  },
-  {
-    name: "b",
-    color: "#F5EFDD",
-    background: "#513748",
-  },
-  {
-    name: "c",
-    color: "#6E422E",
-    background: "#F5EFDD",
-  },
-  {
-    name: "d",
-    color: "#000",
-    background: "#fff",
-  },
-];
 
 export const useInterface = create(
   (set) =>
     ({
-      storeThemeArr: themesArr,
       storeFont: "montserrat",
       setStoreFont: (font: string) => set({ storeFont: font }),
-      storeTheme: "a",
+      storeTheme: "b",
       setStoreTheme: (theme: number) => set({ storeTheme: theme }),
       storeFontSize: 16,
       setStoreFontSize: (size: number) => set(() => ({ storeSizeFont: size })),
+      incrementSize: () =>
+        set((state: IStoreInterface) => ({
+          storeFontSize: state.storeFontSize + 2,
+        })),
+      decrementSize: () =>
+        set((state: IStoreInterface) => ({
+          storeFontSize: state.storeFontSize - 2,
+        })),
+      isFullScreen: false,
+      toggleScreen: () =>
+        set((state: IStoreInterface) => ({
+          isFullScreen: !state.isFullScreen,
+        })),
     } as IStoreInterface)
 );

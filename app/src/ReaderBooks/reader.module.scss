@@ -45,7 +45,7 @@
   }
 }
 .readerHeader {
-  flex: 0 0 83px;
+  flex: 0 1 83px;
   display: flex;
   flex-direction: row;
   z-index: 200;
@@ -73,7 +73,7 @@
   z-index: 0;
 }
 .readerFooter {
-  flex: 0 0 96px;
+  flex: 0 1 96px;
   z-index: 1000;
   width: 1388px;
   padding-left: 68px;
@@ -118,7 +118,7 @@
     rgba(23, 6, 18, 0.5) 100%
   );
 
-  backdrop-filter: blur(6.8px);
+  backdrop-filter: blur(0px);
   position: fixed;
   top: 0px;
   left: 0;

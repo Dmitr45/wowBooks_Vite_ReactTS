@@ -2,6 +2,7 @@
   margin: 0 auto;
   display: flex;
   flex-direction: column;
+  flex-wrap: nowrap;
   border: 2px solid #634357;
   border-radius: 33px;
   width: calc(100% - 2px);
@@ -13,12 +14,41 @@
   z-index: 500;
   color: #fff;
 }
+.sizeButtons {
+  flex: 0 0 100px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 0;
+}
 
-.button {
+.buttonLeft {
   width: 38px;
   height: 38px;
   border: 2px solid #714a63;
-  border-radius: 50px;
+  border-right: none;
+  border-top-left-radius: 50px;
+  border-bottom-left-radius: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  justify-items: center;
+  cursor: pointer;
+}
+.resultSize {
+  height: 38px;
+  font-size: 12px;
+  line-height: 35px;
+  border-top: 2px solid #714a63;
+  border-bottom: 2px solid #714a63;
+}
+.buttonRight {
+  width: 38px;
+  height: 38px;
+  border: 2px solid #714a63;
+  border-left: none;
+  border-top-right-radius: 50px;
+  border-bottom-right-radius: 50px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -27,7 +57,37 @@
 }
 
 .themeButton {
-  width: 38px;
+  flex: 0 0 38px;
+  height: 38px;
+  border: 2px solid #714a63;
+  border-radius: 7px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  justify-items: center;
+  cursor: pointer;
+}
+
+.borderFocus {
+  flex: 0 0 38px;
+  height: 38px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  justify-items: center;
+  border: 2px solid #714a63;
+  border-image: linear-gradient(180deg, #93dbff 0%, #00aaff 100%) 1;
+  border-radius: 7px;
+}
+.settingFont {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 23px;
+}
+.fontButton {
+  flex: 0 0 132px;
   height: 38px;
   border: 2px solid #714a63;
   border-radius: 7px;

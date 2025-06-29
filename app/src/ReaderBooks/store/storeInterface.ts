@@ -1,5 +1,4 @@
 import { create } from "zustand";
-import { ThemesObj } from "../components/ReactReader/themes/themes";
 
 export interface IStoreInterface {
   storeFont: "montserrat" | "antic";

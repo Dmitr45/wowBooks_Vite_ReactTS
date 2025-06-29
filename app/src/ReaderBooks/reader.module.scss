@@ -44,89 +44,10 @@
     min-width: 200px;
   }
 }
-.readerHeader {
-  flex: 0 1 83px;
-  display: flex;
-  flex-direction: row;
-  z-index: 200;
-  top: 0;
-  left: 0;
-  width: 1388px;
 
-  background: radial-gradient(
-    76.09% 100% at 50% 0,
-    rgba(57, 33, 48, 0.5) 0,
-    rgba(23, 6, 18, 0.5) 100%
-  );
-  backdrop-filter: blur(6.8px);
-  border-right: 2px solid #634357;
-  border-bottom: 2px solid #634357;
-  border-left: 2px solid #634357;
-  backdrop-filter: blur(6.8px);
-  border-bottom-right-radius: 1.75rem;
-  border-bottom-left-radius: 1.75rem;
-}
 .readerContent {
   flex: 1 1 300px;
   margin: 0 auto;
   width: 796px;
   z-index: 0;
-}
-.readerFooter {
-  flex: 0 1 96px;
-  z-index: 1000;
-  width: 1388px;
-  padding-left: 68px;
-  padding-right: 68px;
-  background: radial-gradient(
-    76.09% 100% at 50% 0,
-    rgba(57, 33, 48, 0.5) 0,
-    rgba(23, 6, 18, 0.5) 100%
-  );
-
-  border-right: 2px solid #634357;
-  border-top: 2px solid #634357;
-  border-left: 2px solid #634357;
-  backdrop-filter: blur(6.8px);
-  border-top-right-radius: 1.75rem;
-  border-top-left-radius: 1.75rem;
-}
-
-.modalSetting {
-  position: relative;
-  top: 92.5px;
-  left: 300px;
-  width: 352px;
-  height: 289px;
-  z-index: 1000;
-  border: 2px #21151d solid;
-  border-radius: 33px;
-  background: radial-gradient(
-    76.09% 100% at 50% 0,
-    rgba(57, 33, 48, 0.5) 0,
-    rgba(23, 6, 18, 0.5) 100%
-  );
-  backdrop-filter: blur(6.8px);
-  &:focus {
-    outline: none !important;
-  }
-}
-.overlayModal {
-  background: radial-gradient(
-    76.09% 100% at 50% 0,
-    rgba(57, 33, 48, 0.5) 0,
-    rgba(23, 6, 18, 0.5) 100%
-  );
-
-  backdrop-filter: blur(0px);
-  position: fixed;
-  top: 0px;
-  left: 0;
-  right: 0;
-  bottom: 0;
-
-  &:focus {
-    border: 2px #21151d solid;
-    outline: none !important;
-  }
 }

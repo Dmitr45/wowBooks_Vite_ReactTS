@@ -1,28 +1,14 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
-import Modal from "react-modal";
+import { useCallback, useEffect, useState } from "react";
+
 import style from "./reader.module.scss";
 import { useInterface } from "./store/storeInterface";
 import { ThemesObj } from "./components/ReactReader/themes/themes";
+import { HeaderReader } from "./components/Header/Header";
+import { MicroHeaderReader } from "./components/Header/MicroHeader";
 import { Reader } from "./components/ReactReader";
-import {
-  SettingsIcon,
-  BeckIcon,
-  TopIcon,
-  ClockIcon,
-  LIcon,
-  ByIcon,
-} from "./components/Svg/icon";
-import { ModalSetting } from "./components/ModalSetting/";
+import { FooterReader } from "./components/Footer/Footer";
 
 export function ReaderBooks() {
-  const [modalIsOpen, setModalIsOpen] = useState(false);
-  const openModal = () => {
-    setModalIsOpen(true);
-  };
-  const closeModal = () => {
-    setModalIsOpen(false);
-  };
-
   const [size, setSize] = useState<number>(16);
   const [theme, setTheme] = useState(ThemesObj.a);
   //@ts-expect-error &&&
@@ -30,9 +16,9 @@ export function ReaderBooks() {
   //@ts-expect-error &&&
   const themeLabe = useInterface((state) => state.storeTheme);
   //@ts-expect-error&&&
-  // const isFullScreen = useInterface((state) => state.isFullScreen);
+  const isFullScreen = useInterface((state) => state.isFullScreen);
   //@ts-expect-error&&&
-  //const toggleScreen = useInterface((state) => state.toggleScreen);
+  const toggleScreen = useInterface((state) => state.toggleScreen);
 
   const [renderBook, setRenderBook] = useState(<>...</>);
 
@@ -91,42 +77,8 @@ export function ReaderBooks() {
           backgroundColor: theme.baseBackground,
         }}
       >
-        <div className={style.readerHeader}>
-          {" "}
-          <div className={style.button} onClick={openModal}>
-            <SettingsIcon />
-          </div>
-          <div className={style.button}>
-            <BeckIcon />
-          </div>
-          <div
-            className={style.button}
-            // onClick={() => {
-            //   toggleScreen();
-            // }}
-          >
-            <TopIcon />
-          </div>
-          <div className={style.button}>
-            <ClockIcon />
-          </div>
-          <div className={style.button}>
-            <LIcon />
-          </div>
-          <div className={style.button}>
-            <ByIcon />
-          </div>
-          <div style={{ backgroundColor: "blue" }}>
-            <Modal
-              isOpen={modalIsOpen}
-              onRequestClose={closeModal}
-              className={style.modalSetting}
-              overlayClassName={style.overlayModal}
-            >
-              <ModalSetting />
-            </Modal>
-          </div>
-        </div>
+        {isFullScreen ? <MicroHeaderReader /> : <HeaderReader />}
+
         <div
           className={style.readerContent}
           style={{
@@ -136,9 +88,7 @@ export function ReaderBooks() {
         >
           <Push />
         </div>
-        <div className={style.readerFooter}>
-          Books and Marketplace in development, please wait!
-        </div>
+        {isFullScreen ? <></> : <FooterReader />}
       </div>
     </div>
   );

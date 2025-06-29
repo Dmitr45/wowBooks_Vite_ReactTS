@@ -1,72 +1,130 @@
-.header {
-  height: 50px;
-  // width: 100%;
-  padding: 15px 100px;
+.headerContainer {
+  flex: 0 1 83px;
   display: flex;
   flex-direction: row;
-  flex-wrap: nowrap;
-  justify-content: space-between;
-  opacity: 0.7;
-  @media (width < 500px) {
-    padding: 15px 20px;
+  z-index: 200;
+  top: 0;
+  left: 0;
+  width: 1388px;
+  background: radial-gradient(
+    76.09% 100% at 50% 0,
+    rgba(57, 33, 48, 0.5) 0,
+    rgba(23, 6, 18, 0.5) 100%
+  );
+  backdrop-filter: blur(6.8px);
+  border-right: 2px solid #634357;
+  border-bottom: 2px solid #634357;
+  border-left: 2px solid #634357;
+  backdrop-filter: blur(6.8px);
+  border-bottom-right-radius: 1.75rem;
+  border-bottom-left-radius: 1.75rem;
+  .flexContainer {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding-left: 27px;
+    padding-right: 27px;
+    gap: 13px;
   }
-  .theme {
-    height: 50px;
-    flex: 0 0 180px;
-    background-image: url("./images/lightDark.svg");
-    background-size: 20px;
-    background-repeat: no-repeat;
-    background-position: 20px 5px;
-    padding-left: 50px;
-    cursor: pointer;
+  .separator {
+    flex: 0 1 1px;
+    height: 56.3px;
+    border-right: #634357 solid 2px;
   }
-  .burg {
-    height: 50px;
-    flex: 0 0 50px;
-    background-image: url("./images/menu.png");
-    background-size: 40px;
-    background-repeat: no-repeat;
-    background-position: 10px 0px;
-    padding-left: 50px;
-    cursor: pointer;
-  }
-  p {
-    font-size: 1rem;
-    line-height: 32px;
-    margin-top: 0;
-
-    @media (width < 500px) {
-      font-size: 0.8rem;
-    }
-  }
-  .logo {
-    flex: 1 1 150px;
-    font-family: "Incompleeta";
-    font-size: 2rem;
+  .clock,
+  .licon {
+    flex: 0 0 118px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    height: 48px;
+    background-color: #180b14;
+    border-radius: 35px;
+    padding: 5px;
+    font-size: 16px;
     font-weight: 500;
-    text-align: left;
-    line-height: 20px;
-    @media (width < 500px) {
-      width: 250px;
-      font-size: 2rem;
-      line-height: 20px;
+    line-height: 100%;
+    color: #f1c4e2;
+    cursor: pointer;
+    span {
+      flex: 1 1 100%;
+      text-align: center;
     }
-  }
-  .podLogo {
-    font-family: "Courier New", Courier, monospace;
-    font-size: 0.5rem;
   }
 }
-.error {
-  margin-top: 15px;
-  padding: 7px 120px;
-  line-height: 12px;
-  height: 26px;
-  font-size: 12px;
-  color: #fff;
-  opacity: 0;
-  transition: opacity 1s;
-  @media (width < 500px) {
-    padding: 15px 20px;
+.headerTitle {
+  flex: 1 1 100%;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 100%;
+  text-align: center;
+}
+.modalSetting {
+  position: relative;
+  top: 92.5px;
+  left: 300px;
+  width: 352px;
+  height: 289px;
+  z-index: 1000;
+  border: 2px #21151d solid;
+  border-radius: 33px;
+  background: radial-gradient(
+    76.09% 100% at 50% 0,
+    rgba(57, 33, 48, 0.5) 0,
+    rgba(23, 6, 18, 0.5) 100%
+  );
+  backdrop-filter: blur(6.8px);
+  &:focus {
+    outline: none !important;
   }
+}
+.button {
+  flex: 0 0 38px;
+  height: 38px;
+  border: 1.5px solid #714a63;
+  border-radius: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  justify-items: center;
+  cursor: pointer;
+}
+.textBackground {
+  color: transparent;
+  background-image: linear-gradient(180deg, #f1c4e2 0%, #af809f 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+.overlayModal {
+  background: radial-gradient(
+    76.09% 100% at 50% 0,
+    rgba(57, 33, 48, 0.5) 0,
+    rgba(23, 6, 18, 0.5) 100%
+  );
+
+  backdrop-filter: blur(0px);
+  position: fixed;
+  top: 0px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  &:focus {
+    border: 2px #21151d solid;
+    outline: none !important;
+  }
+}
+
+.microHeaderContainer {
+  position: absolute;
+  margin-top: 22.5px;
+  display: block;
+  width: 38px;
+  height: 38px;
+  margin-left: 27px;
+  z-index: 1000;
+  transform: rotate(180deg);
 }

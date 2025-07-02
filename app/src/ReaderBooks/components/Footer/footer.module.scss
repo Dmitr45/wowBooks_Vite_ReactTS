@@ -86,11 +86,15 @@
   }
 
   &:hover {
-    .bayText span{
+    border: 1.5px solid #ab7999;
+
+    .bayText span {
       color: white;
     }
-    .button{
-      background: linear-gradient(180deg, #a96b93 0%, #7e486d 100%);
+    .button {
+      svg:first-child defs linearGradient stop {
+        stop-color: white;
+      }
     }
   }
 
@@ -150,10 +154,10 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: opacity 0.2s;
+  transition: transform 0.2s;
 
   &:hover {
-    opacity: 0.7;
+    transform: scale(1.05);
   }
 
   @media (max-width: 530px) {

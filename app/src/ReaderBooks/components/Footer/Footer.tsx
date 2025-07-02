@@ -1,5 +1,5 @@
 import styles from "./footer.module.scss";
-import { ByIcon } from "../Svg/icon";
+import { ByIcon, TopIcon, QuestionIcon } from "../Svg/icon";
 
 export function FooterReader() {
   return (
@@ -13,19 +13,37 @@ export function FooterReader() {
             <span className={styles.textBackground}>Купить книгу</span>
           </div>
         </div>
+        <div className={`${styles.button} ${styles.question}`}>
+          <QuestionIcon />
+        </div>
         <div className={styles.infoContainer}>
-          <div className={styles.textBackground}>
-            Во время чтения вы могли бы заработать: 69
-            <img src="/coin.png" alt="Coin" />
+          <div className={`${styles.textBackground} ${styles.topText}`}>
+            Во время чтения вы могли бы заработать: <span className={styles.coinCount}>69</span>
+            <img className={styles.coin} src="/coin.png" alt="Coin" />
+          </div>
+          <div className={`${styles.textBackground} ${styles.textPhone}`}>
+            Читая в приложении <b>WoW Books</b> вы бы заработали: <span className={styles.noWrap}>
+              <span className={styles.coinCount}>29</span>
+              <img className={styles.coin} src="/coin.png" alt="Coin" />
+            </span>
           </div>
           <div className={styles.separator}></div>
-          <span className={styles.textBackground}>
+          <span className={`${styles.textBackground} ${styles.bottomText}`}>
             Купите книгу, чтобы продолжить чтение в приложении WoW Books,
             получать литкоины и прокачивать аккаунт.
           </span>
         </div>
         <div className={styles.AppContainer}>
           <img src="/AppStore.png" alt="App Store" />
+        </div>
+        <div className={styles.separatorRight}></div>
+        <div
+          className={`${styles.button} ${styles.buttonFooter}`}
+          // onClick={() => {
+          //   toggleScreen();
+          // }}
+        >
+          <TopIcon />
         </div>
       </div>
     </div>

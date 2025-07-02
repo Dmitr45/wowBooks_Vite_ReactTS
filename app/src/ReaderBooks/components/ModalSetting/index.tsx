@@ -14,6 +14,10 @@ export function ModalSetting() {
   const themeLabe = useInterface((state) => state.storeTheme);
   //@ts-expect-error&&&
   const themeChang = useInterface((state) => state.setStoreTheme);
+  //@ts-expect-error&&&
+  const font = useInterface((state) => state.storeFont);
+  //@ts-expect-error&&&
+  const setStoreFont = useInterface((state) => state.setStoreFont);
 
   return (
     <div className={styles.modalContainer}>
@@ -102,84 +106,84 @@ export function ModalSetting() {
       <div className={styles.settingFont}>
         <div
           className={
-            themeLabe === "" ? " " + styles.borderFontFocus : styles.fontButton
+            font === "montserrat" ? " " + styles.borderFontFocus : styles.fontButton
           }
           style={{
             backgroundColor: ThemesObj.b.baseBackground,
             color: ThemesObj.b.baseColor,
           }}
           onClick={() => {
-            themeChang("d");
+            setStoreFont("montserrat");
           }}
         >
           Montserrat
         </div>
         <div
           className={
-            themeLabe === "" ? " " + styles.borderFontFocus : styles.fontButton
+            font === "Palitino" ? " " + styles.borderFontFocus : styles.fontButton
           }
           style={{
             backgroundColor: ThemesObj.b.baseBackground,
             color: ThemesObj.b.baseColor,
           }}
           onClick={() => {
-            themeChang("d");
+            setStoreFont("Palitino");
           }}
         >
           Palitino
         </div>
         <div
           className={
-            themeLabe === "" ? " " + styles.borderFontFocus : styles.fontButton
+            font === "New York" ? " " + styles.borderFontFocus : styles.fontButton
           }
           style={{
             backgroundColor: ThemesObj.b.baseBackground,
             color: ThemesObj.b.baseColor,
           }}
           onClick={() => {
-            themeChang("d");
+            setStoreFont("New York");
           }}
         >
           New York
         </div>
         <div
           className={
-            themeLabe === "" ? " " + styles.borderFontFocus : styles.fontButton
+            font === "Literata" ? " " + styles.borderFontFocus : styles.fontButton
           }
           style={{
             backgroundColor: ThemesObj.b.baseBackground,
             color: ThemesObj.b.baseColor,
           }}
           onClick={() => {
-            themeChang("d");
+            setStoreFont("Literata");
           }}
         >
           Literata
         </div>
         <div
           className={
-            themeLabe === "" ? " " + styles.borderFontFocus : styles.fontButton
+            font === "Bookman" ? " " + styles.borderFontFocus : styles.fontButton
           }
           style={{
             backgroundColor: ThemesObj.b.baseBackground,
             color: ThemesObj.b.baseColor,
           }}
           onClick={() => {
-            themeChang("d");
+            setStoreFont("Bookman");
           }}
         >
           Bookman
         </div>
         <div
           className={
-            themeLabe === "" ? " " + styles.borderFontFocus : styles.fontButton
+            font === "Book Antiqua" ? " " + styles.borderFontFocus : styles.fontButton
           }
           style={{
             backgroundColor: ThemesObj.b.baseBackground,
             color: ThemesObj.b.baseColor,
           }}
           onClick={() => {
-            themeChang("d");
+            setStoreFont("Book Antiqua");
           }}
         >
           Book Antiqua

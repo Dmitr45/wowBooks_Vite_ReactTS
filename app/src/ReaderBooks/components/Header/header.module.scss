@@ -5,7 +5,7 @@
   z-index: 200;
   top: 0;
   left: 0;
-  width: 1388px;
+  width: 100%;
   background: radial-gradient(
     76.09% 100% at 50% 0,
     rgba(57, 33, 48, 0.5) 0,
@@ -32,6 +32,10 @@
     flex: 0 1 1px;
     height: 56.3px;
     border-right: #634357 solid 2px;
+    
+    @media (max-width: 530px) {
+      display: none;
+    }
   }
   .clock,
   .licon {
@@ -53,6 +57,14 @@
       flex: 1 1 100%;
       text-align: center;
     }
+
+    &:hover .button{
+      opacity: 0.7;
+    }
+
+    @media (max-width: 700px) {
+      display: none;
+    }
   }
 }
 .headerTitle {
@@ -61,11 +73,61 @@
   font-weight: 600;
   line-height: 100%;
   text-align: center;
+
+  @media (max-width: 530px) {
+    display: none;
+  }
 }
-.modalSetting {
+
+
+.modalOverlay {
+  background: radial-gradient(
+    76.09% 100% at 50% 0,
+    rgba(57, 33, 48, 0.5) 0,
+    rgba(23, 6, 18, 0.5) 100%
+  );
+
+  backdrop-filter: blur(0px);
+  position: fixed;
+  top: 0px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  box-sizing: unset;
+  max-width: 1388px;
+  padding: 0 calc((100% - 1388px)/2);
+
+  &:focus {
+    border: 2px #21151d solid;
+    outline: none !important;
+  }
+
+  @media (max-width: 1440px) {
+    max-width: 1150px;
+    padding: 0 calc((100% - 1150px)/2);
+    
+  }
+  
+  @media (max-width: 1180px) {
+    max-width: 920px;
+    padding: 0 calc((100% - 920px)/2);
+  }
+  
+  @media (max-width: 960px) {
+    max-width: 740px;
+    padding: 0 calc((100% - 740px)/2);
+  }
+  
+  @media (max-width: 768px) {
+   padding-left: 12px; 
+   padding-right: 12px; 
+  }
+}
+
+.modalContent {
   position: relative;
   top: 92.5px;
-  left: 300px;
+  // left: 300px;
   width: 352px;
   height: 289px;
   z-index: 1000;
@@ -81,6 +143,8 @@
     outline: none !important;
   }
 }
+
+
 .button {
   flex: 0 0 38px;
   height: 38px;
@@ -90,32 +154,43 @@
   justify-content: center;
   align-items: center;
   justify-items: center;
+  background: linear-gradient(180deg, #7A4D6A 0%, #4F2D44 100%);
   cursor: pointer;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 0.7;
+  }
+
+  &.buttonDesk {
+    @media (max-width: 530px) {
+      display: none;
+    }
+  }
+
+  &.noActive {
+    cursor: default;
+    opacity: 0.5;
+  }
 }
+
+.AppContainer {
+  flex: 0 0 171px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  @media (max-width: 530px) {
+    display: flex;
+  }
+}
+
 .textBackground {
   color: transparent;
   background-image: linear-gradient(180deg, #f1c4e2 0%, #af809f 100%);
   background-clip: text;
   -webkit-background-clip: text;
-}
-.overlayModal {
-  background: radial-gradient(
-    76.09% 100% at 50% 0,
-    rgba(57, 33, 48, 0.5) 0,
-    rgba(23, 6, 18, 0.5) 100%
-  );
-
-  backdrop-filter: blur(0px);
-  position: fixed;
-  top: 0px;
-  left: 0;
-  right: 0;
-  bottom: 0;
-
-  &:focus {
-    border: 2px #21151d solid;
-    outline: none !important;
-  }
 }
 
 .microHeaderContainer {

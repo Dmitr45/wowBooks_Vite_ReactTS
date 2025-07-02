@@ -24,7 +24,7 @@ export function HeaderReader() {
     <div className={styles.headerContainer}>
       <div className={styles.flexContainer}>
         <div
-          className={styles.button}
+          className={`${styles.button} ${styles.buttonDesk}`}
           onClick={() => {
             toggleScreen();
           }}
@@ -32,11 +32,16 @@ export function HeaderReader() {
           <TopIcon />
         </div>
         <div className={styles.separator}></div>
+
         <div className={styles.button}>
           <BeckIcon />
         </div>
+        
+        <div className={styles.AppContainer}>
+          <img src="/AppStore.png" alt="App Store" />
+        </div>
 
-        <div className={styles.button} onClick={openModal}>
+        <div className={`${styles.button} ${modalIsOpen ? styles.noActive : ''}`} onClick={openModal}>
           <SettingsIcon />
         </div>
         <div className={styles.headerTitle + " " + styles.textBackground}>
@@ -63,8 +68,8 @@ export function HeaderReader() {
         <Modal
           isOpen={modalIsOpen}
           onRequestClose={closeModal}
-          className={styles.modalSetting}
-          overlayClassName={styles.overlayModal}
+          overlayClassName={styles.modalOverlay}
+          className={styles.modalContent}
         >
           <ModalSetting />
         </Modal>

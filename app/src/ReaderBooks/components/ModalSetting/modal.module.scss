@@ -69,16 +69,61 @@
 }
 
 .borderFocus {
-  flex: 0 0 38px;
+  margin-top: 2px;
+  margin-right: 2px;
+  flex: 0 0 34px;
+  height: 34px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 7px;
+  position: relative;
+  background-clip: padding-box;
+  background-color: white; /* или любой другой фоновый цвет */
+
+  &:first-child {
+    margin-left: 2px;
+    margin-right: 0;
+  }
+}
+
+.borderFocus::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(180deg, #93dbff 0%, #00aaff 100%);
+  border-radius: 8px; /* чуть больше, чем у основного элемента */
+  z-index: -1;
+}
+
+.borderFontFocus {
+  flex: 0 0 132px;
   height: 38px;
   display: flex;
   justify-content: center;
   align-items: center;
-  justify-items: center;
-  border: 2px solid #714a63;
-  border-image: linear-gradient(180deg, #93dbff 0%, #00aaff 100%) 1;
   border-radius: 7px;
+  position: relative;
+  background-clip: padding-box;
+  cursor: pointer;
 }
+
+.borderFontFocus::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(180deg, #93dbff 0%, #00aaff 100%);
+  border-radius: 8px;
+  z-index: -1;
+}
+
+
 .settingFont {
   margin-top: 10px;
   display: flex;

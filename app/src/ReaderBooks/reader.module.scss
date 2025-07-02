@@ -32,12 +32,18 @@
 
   @media screen and (max-width: 1440px) {
     width: 1180px;
+    padding-left: 15px;
+    padding-right: 15px;
   }
   @media screen and (max-width: 1180px) {
     width: 960px;
+    padding-left: 20px;
+    padding-right: 20px;
   }
   @media screen and (max-width: 960px) {
     width: 768px;
+    padding-left: 12px;
+    padding-right: 12px;
   }
   @media screen and (max-width: 768px) {
     width: 100%;
@@ -50,4 +56,8 @@
   margin: 0 auto;
   width: 796px;
   z-index: 0;
+
+  @media (max-width: 960px) {
+    width: 100%;
+  }
 }

@@ -36,12 +36,15 @@ export function HeaderReader() {
         <div className={styles.button}>
           <BeckIcon />
         </div>
-        
+
         <div className={styles.AppContainer}>
           <img src="/AppStore.png" alt="App Store" />
         </div>
 
-        <div className={`${styles.button} ${modalIsOpen ? styles.noActive : ''}`} onClick={openModal}>
+        <div
+          className={`${styles.button} ${modalIsOpen ? styles.noActive : ""}`}
+          onClick={openModal}
+        >
           <SettingsIcon />
         </div>
         <div className={styles.headerTitle + " " + styles.textBackground}>

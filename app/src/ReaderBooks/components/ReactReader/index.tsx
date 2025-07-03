@@ -1,6 +1,7 @@
-import { useState, useRef, useEffect } from "react";
+import { useRef, useEffect, useState } from "react";
 import { ReactReader, IReactReaderStyle } from "react-reader";
 import { type Rendition } from "epubjs";
+import { useStoreBook } from "../../store/storeBook";
 
 export type ThemeType = IReactReaderStyle & {
   baseColor: string;
@@ -16,11 +17,13 @@ interface IReaderInit {
 }
 
 export function Reader(readerInit: IReaderInit) {
-  const [location, setLocation] = useState<string | number>(1);
+  const { location, setLocation } = useStoreBook();
   const rendition = useRef<Rendition | undefined>(undefined);
+
   useEffect(() => {
     console.log(location);
   }, [location]);
+
   return (
     <div
       style={{
@@ -30,7 +33,7 @@ export function Reader(readerInit: IReaderInit) {
     >
       <ReactReader
         url={readerInit.book}
-        location={readerInit.location}
+        location={location} //{readerInit.location}
         locationChanged={(loc: string) => setLocation(loc)}
         readerStyles={readerInit.theme}
         getRendition={(_rendition) => {

@@ -17,8 +17,6 @@ export function ReaderBooks() {
   const themeLabe = useInterface((state) => state.storeTheme);
   //@ts-expect-error&&&
   const isFullScreen = useInterface((state) => state.isFullScreen);
-  //@ts-expect-error&&&
-  const toggleScreen = useInterface((state) => state.toggleScreen);
 
   const [renderBook, setRenderBook] = useState(<>...</>);
 

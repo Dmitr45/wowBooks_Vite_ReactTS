@@ -1,8 +1,8 @@
 import { useState } from "react";
 import Modal from "react-modal";
 import styles from "./header.module.scss";
-import { Timer } from "../Timer/Timer.tsx";
-import { Cointer } from "../Timer/Cointer.tsx";
+import { Timer } from "./Timer.tsx";
+
 import { useInterface } from "../../store/storeInterface";
 
 import { SettingsIcon, BeckIcon, TopIcon, ClockIcon, LIcon } from "../Svg/icon";
@@ -18,7 +18,7 @@ export function HeaderReader() {
   };
 
   //@ts-expect-error&&&
-  const toggleScreen = useInterface((state) => state.toggleScreen);
+  const { toggleScreen } = useInterface();
 
   return (
     <div className={styles.headerContainer}>
@@ -55,16 +55,14 @@ export function HeaderReader() {
             <ClockIcon />
           </div>
           <span>
-            <Timer sec={690} />
+            <Timer />
           </span>
         </div>
         <div className={styles.licon}>
           <div className={styles.button}>
             <LIcon />
           </div>
-          <span>
-            <Cointer sec={690} />
-          </span>
+          <span></span>
         </div>
       </div>
       <div style={{ backgroundColor: "blue" }}>

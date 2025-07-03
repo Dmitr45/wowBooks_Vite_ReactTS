@@ -1,5 +1,5 @@
 import { create } from "zustand";
-
+import { persist, createJSONStorage } from "zustand/middleware";
 export interface IStoreInterface {
   storeFont: "montserrat" | "antic";
   setStoreFont: (font: string) => void;
@@ -14,26 +14,33 @@ export interface IStoreInterface {
 }
 
 export const useInterface = create(
-  (set) =>
-    ({
-      storeFont: "montserrat",
-      setStoreFont: (font: string) => set({ storeFont: font }),
-      storeTheme: "b",
-      setStoreTheme: (theme: number) => set({ storeTheme: theme }),
-      storeFontSize: 16,
-      setStoreFontSize: (size: number) => set(() => ({ storeSizeFont: size })),
-      incrementSize: () =>
-        set((state: IStoreInterface) => ({
-          storeFontSize: state.storeFontSize + 2,
-        })),
-      decrementSize: () =>
-        set((state: IStoreInterface) => ({
-          storeFontSize: state.storeFontSize - 2,
-        })),
-      isFullScreen: false,
-      toggleScreen: () =>
-        set((state: IStoreInterface) => ({
-          isFullScreen: !state.isFullScreen,
-        })),
-    } as IStoreInterface)
+  persist(
+    (set) =>
+      ({
+        storeFont: "montserrat",
+        setStoreFont: (font: string) => set({ storeFont: font }),
+        storeTheme: "b",
+        setStoreTheme: (theme: number) => set({ storeTheme: theme }),
+        storeFontSize: 16,
+        setStoreFontSize: (size: number) =>
+          set(() => ({ storeSizeFont: size })),
+        incrementSize: () =>
+          set((state: IStoreInterface) => ({
+            storeFontSize: state.storeFontSize + 2,
+          })),
+        decrementSize: () =>
+          set((state: IStoreInterface) => ({
+            storeFontSize: state.storeFontSize - 2,
+          })),
+        isFullScreen: false,
+        toggleScreen: () =>
+          set((state: IStoreInterface) => ({
+            isFullScreen: !state.isFullScreen,
+          })),
+      } as IStoreInterface),
+    {
+      name: "storeInterface",
+      storage: createJSONStorage(() => localStorage), // (optional sessionStorage) by default, localStorage is used
+    }
+  )
 );

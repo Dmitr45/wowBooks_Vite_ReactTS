@@ -2,9 +2,10 @@ import { useState } from "react";
 import Modal from "react-modal";
 import styles from "./header.module.scss";
 import { Timer } from "./Timer.tsx";
+import { Coin } from "./Coin.tsx";
 
 import { useInterface } from "../../store/storeInterface";
-
+import { useStoreBook } from "../../store/storeBook";
 import { SettingsIcon, BeckIcon, TopIcon, ClockIcon, LIcon } from "../Svg/icon";
 import { ModalSetting } from "../ModalSetting/";
 
@@ -19,6 +20,7 @@ export function HeaderReader() {
 
   //@ts-expect-error&&&
   const { toggleScreen } = useInterface();
+  const { resetTotalTime } = useStoreBook();
 
   return (
     <div className={styles.headerContainer}>
@@ -43,7 +45,7 @@ export function HeaderReader() {
 
         <div
           className={`${styles.button} ${modalIsOpen ? styles.noActive : ""}`}
-          onClick={openModal}
+          onClick={modalIsOpen ? closeModal : openModal}
         >
           <SettingsIcon />
         </div>
@@ -51,7 +53,7 @@ export function HeaderReader() {
           Title
         </div>
         <div className={styles.clock}>
-          <div className={styles.button}>
+          <div className={styles.button} onClick={resetTotalTime}>
             <ClockIcon />
           </div>
           <span>
@@ -62,7 +64,9 @@ export function HeaderReader() {
           <div className={styles.button}>
             <LIcon />
           </div>
-          <span></span>
+          <span>
+            <Coin />
+          </span>
         </div>
       </div>
       <div style={{ backgroundColor: "blue" }}>

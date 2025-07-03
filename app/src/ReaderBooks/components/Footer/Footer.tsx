@@ -1,7 +1,11 @@
 import styles from "./footer.module.scss";
 import { ByIcon, TopIcon, QuestionIcon } from "../Svg/icon";
+import { Coin } from "../Header/Coin.tsx";
+import { useInterface } from "../../store/storeInterface";
 
 export function FooterReader() {
+  // @ts-expect-error&&&
+  const { toggleScreen } = useInterface();
   return (
     <div className={styles.footerContainer}>
       <div className={styles.flexContainer}>
@@ -18,12 +22,18 @@ export function FooterReader() {
         </div>
         <div className={styles.infoContainer}>
           <div className={`${styles.textBackground} ${styles.topText}`}>
-            Во время чтения вы могли бы заработать: <span className={styles.coinCount}>69</span>
+            Во время чтения вы могли бы заработать:{" "}
+            <span className={styles.coinCount}>
+              <Coin />
+            </span>
             <img className={styles.coin} src="/coin.png" alt="Coin" />
           </div>
           <div className={`${styles.textBackground} ${styles.textPhone}`}>
-            Читая в приложении <b>WoW Books</b> вы бы заработали: <span className={styles.noWrap}>
-              <span className={styles.coinCount}>29</span>
+            Читая в приложении <b>WoW Books</b> вы бы заработали:{" "}
+            <span className={styles.noWrap}>
+              <span className={styles.coinCount}>
+                <Coin />
+              </span>
               <img className={styles.coin} src="/coin.png" alt="Coin" />
             </span>
           </div>
@@ -39,9 +49,9 @@ export function FooterReader() {
         <div className={styles.separatorRight}></div>
         <div
           className={`${styles.button} ${styles.buttonFooter}`}
-          // onClick={() => {
-          //   toggleScreen();
-          // }}
+          onClick={() => {
+            toggleScreen();
+          }}
         >
           <TopIcon />
         </div>

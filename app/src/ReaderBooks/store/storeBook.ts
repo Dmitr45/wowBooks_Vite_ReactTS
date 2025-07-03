@@ -6,16 +6,25 @@ export interface IStoreBook {
   addTotalTime: (time: number) => void;
   location: number;
   setLocation: (location: number) => void;
+  resetTotalTime: () => void; // reset store
+  arrChapter: string[];
+  setArrChapter: (arr: string[]) => void; // set array of chapters
 }
 
 export const useStoreBook = create<IStoreBook>()(
   persist(
     (set, get) => ({
+      resetTotalTime: () => {
+        set({ totalTime: 0 });
+        localStorage.clear();
+      }, // reset store
       totalTime: 0, //
       addTotalTime: (msec: number) =>
         set({ totalTime: get().totalTime + msec }), // add msec
       location: 1,
       setLocation: (location: number) => set({ location: location }),
+      arrChapter: [], // array of chapters
+      setArrChapter: (arr: any[]) => set({ arrChapter: arr }),
     }),
     {
       name: "storeBook",

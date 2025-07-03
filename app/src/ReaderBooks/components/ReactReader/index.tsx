@@ -2,6 +2,7 @@ import { useRef, useEffect, useState } from "react";
 import { ReactReader, IReactReaderStyle } from "react-reader";
 import { type Rendition } from "epubjs";
 import { useStoreBook } from "../../store/storeBook";
+import type { NavItem } from "epubjs";
 
 export type ThemeType = IReactReaderStyle & {
   baseColor: string;
@@ -17,12 +18,27 @@ interface IReaderInit {
 }
 
 export function Reader(readerInit: IReaderInit) {
-  const { location, setLocation } = useStoreBook();
+  const { location, setLocation, addTotalTime } = useStoreBook();
   const rendition = useRef<Rendition | undefined>(undefined);
+  const [startSession, setStartSession] = useState(Date.now());
+  const [page, setPage] = useState<string>("Page 1 of 1");
+  const toc = useRef<NavItem[]>([]);
 
   useEffect(() => {
-    console.log(location);
+    console.log(page);
   }, [location]);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      const currentTime = Date.now();
+      if (currentTime > startSession) {
+        addTotalTime(currentTime - startSession);
+      }
+      setStartSession(currentTime);
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, [addTotalTime, startSession]);
 
   return (
     <div
@@ -34,12 +50,37 @@ export function Reader(readerInit: IReaderInit) {
       <ReactReader
         url={readerInit.book}
         location={location} //{readerInit.location}
-        locationChanged={(loc: string) => setLocation(loc)}
+        locationChanged={(loc: string) => {
+          //@ts-expect-error&&&
+          setLocation(loc);
+          if (rendition.current && toc.current) {
+            const { displayed, href } = rendition.current.location.start;
+            const chapter = toc.current.find((item) => item.href === href);
+            setPage(
+              `Page ${displayed.page} of ${displayed.total} in chapter ${
+                chapter ? chapter.label : "n/a"
+              }`
+            );
+          }
+        }}
         readerStyles={readerInit.theme}
+        showToc={true} // показывает оглавление
+        //tocChanged={(arr = setArrChapter(arr))} // когда читатель просканирует книгу, вы получите массив с главами
+        swipeable={true} // включает смахивание влево/вправо с помощью react-swipeable.
+        // epubOptions={{
+        //   flow: "scrolled",
+        //   manager: "continuous",
+        // }}
         getRendition={(_rendition) => {
           rendition.current = _rendition;
           rendition.current.themes.fontSize(readerInit.size + "px");
           rendition.current.themes.override("color", readerInit.color);
+          rendition.current.themes.register("custom", {
+            p: {
+              "font-family": `Montserrat`,
+            },
+          });
+          rendition.current.themes.select("custom");
         }}
       />
     </div>

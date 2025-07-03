@@ -1,26 +1,22 @@
 import { useState, useEffect } from "react";
-import ReactTimeout from "react-timeout";
 
-import { getTimeRemaining } from "../Time/getTimeRemaining";
 import { useStoreBook } from "../../store/storeBook.ts";
 
 export const Timer = () => {
-  const [startRead, setStartRead] = useState(Date.now);
   const [timer, setTimer] = useState<string>("00:00:00");
-  const { totalTime, setTotalTime } = useStoreBook();
-
-  // useEffect(()={
-  // setTimeout();
-  //    (() => {
-  //   //   if ( Number(Date.now) > startRead) {
-  //   //     setTotalTime(Number(Date.now)-startRead);
-  //   //     setStartRead(Date.now);}
-  //   }, 1000)
-  // }, [])
+  const { totalTime } = useStoreBook();
+  const [maxTime] = useState<number>(600000); // 10 minutes in milliseconds
 
   useEffect(() => {
-    const { total, hours, minutes, seconds } = getTimeRemaining(totalTime);
-    if (total >= 0) {
+    if (totalTime < maxTime) {
+      let deltaTime = maxTime - totalTime;
+      const days = Math.floor(deltaTime / (1000 * 60 * 60 * 24));
+      deltaTime = deltaTime - days * 1000 * 60 * 60 * 24;
+      const hours = Math.floor(deltaTime / (1000 * 60 * 60));
+      deltaTime = deltaTime - hours * 1000 * 60 * 60;
+      const minutes = Math.floor(deltaTime / (1000 * 60));
+      deltaTime = deltaTime - minutes * 1000 * 60;
+      const seconds = Math.floor(deltaTime / 1000);
       setTimer(
         (hours > 9 ? hours : "0" + hours) +
           ":" +
@@ -28,7 +24,7 @@ export const Timer = () => {
           ":" +
           (seconds > 9 ? seconds : "0" + seconds)
       );
-    }
+    } else setTimer("00:00:00");
   }, [totalTime]);
   const RenderTimer = () => {
     return <>{timer}</>;

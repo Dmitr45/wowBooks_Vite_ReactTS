@@ -10,7 +10,7 @@ export function ModalSetting() {
     //@ts-expect-error &&&
     decrementSize,
     //@ts-expect-error &&&
-    size,
+    storeFontSize,
     //@ts-expect-error &&&
     themeLabe,
     //@ts-expect-error &&&
@@ -90,7 +90,7 @@ export function ModalSetting() {
             <b>+A</b>
           </div>
           <div className={styles.resultSize + " " + styles.textBackground}>
-            {size}
+            {storeFontSize}
           </div>
           <div
             className={styles.buttonRight + " " + styles.textBackground}

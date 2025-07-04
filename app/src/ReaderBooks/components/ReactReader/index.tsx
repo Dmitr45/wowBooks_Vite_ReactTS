@@ -18,17 +18,29 @@ interface IReaderInit {
   color: string;
 }
 
+interface IReaderStatus {
+  numberPage: number;
+  totalPage: number;
+  idChapter: string | undefined;
+  totalChapter: number;
+  nameChapter: string | undefined;
+}
+
 export function Reader(readerInit: IReaderInit) {
   const { location, setLocation, addTotalTime } = useStoreBook();
   //@ts-expect-error &&&
   const { storeFont } = useInterface();
   const rendition = useRef<Rendition | undefined>(undefined);
   const [startSession, setStartSession] = useState(Date.now());
-  const [page, setPage] = useState<string>("Page 1 of 1");
+  const [page, setPage] = useState<IReaderStatus>();
   const toc = useRef<NavItem[]>([]);
 
   useEffect(() => {
-    console.log(page);
+    console.log(`numberPage: ${page?.numberPage},
+      totalPage: ${page?.totalPage},
+      idChapter: ${page?.idChapter},
+      totalChapter: ${page?.totalChapter},
+      nameChapter: ${page?.nameChapter}`);
   }, [location]);
 
   useEffect(() => {
@@ -59,11 +71,13 @@ export function Reader(readerInit: IReaderInit) {
           if (rendition.current && toc.current) {
             const { displayed, href } = rendition.current.location.start;
             const chapter = toc.current.find((item) => item.href === href);
-            setPage(
-              `Page ${displayed.page} of ${displayed.total} in chapter ${
-                chapter ? chapter.label : "n/a"
-              }`
-            );
+            setPage({
+              numberPage: displayed.page,
+              totalPage: displayed.page,
+              idChapter: chapter?.id,
+              totalChapter: toc.current.length,
+              nameChapter: chapter?.label,
+            });
           }
         }}
         readerStyles={readerInit.theme}

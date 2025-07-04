@@ -4,20 +4,22 @@ import { useInterface } from "../../store/storeInterface";
 import { ThemesObj } from "../ReactReader/themes/themes";
 
 export function ModalSetting() {
-  //@ts-expect-error&&&
-  const incrementSize = useInterface((state) => state.incrementSize);
-  //@ts-expect-error&&&
-  const decrementSize = useInterface((state) => state.decrementSize);
-  //@ts-expect-error&&&
-  const size = useInterface((state) => state.storeFontSize);
-  //@ts-expect-error&&&
-  const themeLabe = useInterface((state) => state.storeTheme);
-  //@ts-expect-error&&&
-  const themeChang = useInterface((state) => state.setStoreTheme);
-  //@ts-expect-error&&&
-  const font = useInterface((state) => state.storeFont);
-  //@ts-expect-error&&&
-  const setStoreFont = useInterface((state) => state.setStoreFont);
+  const {
+    //@ts-expect-error &&&
+    incrementSize,
+    //@ts-expect-error &&&
+    decrementSize,
+    //@ts-expect-error &&&
+    size,
+    //@ts-expect-error &&&
+    themeLabe,
+    //@ts-expect-error &&&
+    setStoreTheme,
+    //@ts-expect-error &&&
+    storeFont,
+    //@ts-expect-error &&&
+    setStoreFont,
+  } = useInterface();
 
   return (
     <div className={styles.modalContainer}>
@@ -31,7 +33,7 @@ export function ModalSetting() {
             color: ThemesObj.a.baseColor,
           }}
           onClick={() => {
-            themeChang("a");
+            setStoreTheme("a");
           }}
         >
           a
@@ -45,7 +47,7 @@ export function ModalSetting() {
             color: ThemesObj.b.baseColor,
           }}
           onClick={() => {
-            themeChang("b");
+            setStoreTheme("b");
           }}
         >
           b
@@ -59,7 +61,7 @@ export function ModalSetting() {
             color: ThemesObj.c.baseColor,
           }}
           onClick={() => {
-            themeChang("c");
+            setStoreTheme("c");
           }}
         >
           c
@@ -73,7 +75,7 @@ export function ModalSetting() {
             color: ThemesObj.d.baseColor,
           }}
           onClick={() => {
-            themeChang("d");
+            setStoreTheme("d");
           }}
         >
           d
@@ -106,21 +108,25 @@ export function ModalSetting() {
       <div className={styles.settingFont}>
         <div
           className={
-            font === "montserrat" ? " " + styles.borderFontFocus : styles.fontButton
+            storeFont === "Montserrat"
+              ? " " + styles.borderFontFocus
+              : styles.fontButton
           }
           style={{
             backgroundColor: ThemesObj.b.baseBackground,
             color: ThemesObj.b.baseColor,
           }}
           onClick={() => {
-            setStoreFont("montserrat");
+            setStoreFont("Montserrat");
           }}
         >
           Montserrat
         </div>
         <div
           className={
-            font === "Palitino" ? " " + styles.borderFontFocus : styles.fontButton
+            storeFont === "Palitino"
+              ? " " + styles.borderFontFocus
+              : styles.fontButton
           }
           style={{
             backgroundColor: ThemesObj.b.baseBackground,
@@ -134,7 +140,9 @@ export function ModalSetting() {
         </div>
         <div
           className={
-            font === "New York" ? " " + styles.borderFontFocus : styles.fontButton
+            storeFont === "New York"
+              ? " " + styles.borderFontFocus
+              : styles.fontButton
           }
           style={{
             backgroundColor: ThemesObj.b.baseBackground,
@@ -148,7 +156,9 @@ export function ModalSetting() {
         </div>
         <div
           className={
-            font === "Literata" ? " " + styles.borderFontFocus : styles.fontButton
+            storeFont === "Literata"
+              ? " " + styles.borderFontFocus
+              : styles.fontButton
           }
           style={{
             backgroundColor: ThemesObj.b.baseBackground,
@@ -162,7 +172,9 @@ export function ModalSetting() {
         </div>
         <div
           className={
-            font === "Bookman" ? " " + styles.borderFontFocus : styles.fontButton
+            storeFont === "Bookman"
+              ? " " + styles.borderFontFocus
+              : styles.fontButton
           }
           style={{
             backgroundColor: ThemesObj.b.baseBackground,
@@ -176,7 +188,9 @@ export function ModalSetting() {
         </div>
         <div
           className={
-            font === "Book Antiqua" ? " " + styles.borderFontFocus : styles.fontButton
+            storeFont === "Book Antiqua"
+              ? " " + styles.borderFontFocus
+              : styles.fontButton
           }
           style={{
             backgroundColor: ThemesObj.b.baseBackground,

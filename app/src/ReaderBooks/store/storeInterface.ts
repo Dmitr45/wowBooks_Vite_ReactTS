@@ -1,7 +1,13 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 export interface IStoreInterface {
-  storeFont: "montserrat" | "antic";
+  storeFont:
+    | "Montserrat"
+    | "Palitino"
+    | "New York"
+    | "Literata"
+    | "Bookman"
+    | "Book Antiqua";
   setStoreFont: (font: string) => void;
   storeTheme: "a" | "b" | "c" | "d";
   setStoreTheme: (theme: number) => void;
@@ -17,7 +23,7 @@ export const useInterface = create(
   persist(
     (set) =>
       ({
-        storeFont: "montserrat",
+        storeFont: "Montserrat",
         setStoreFont: (font: string) => set({ storeFont: font }),
         storeTheme: "b",
         setStoreTheme: (theme: number) => set({ storeTheme: theme }),

@@ -2,6 +2,7 @@ import { useRef, useEffect, useState } from "react";
 import { ReactReader, IReactReaderStyle } from "react-reader";
 import { type Rendition } from "epubjs";
 import { useStoreBook } from "../../store/storeBook";
+import { useInterface } from "../../store/storeInterface";
 import type { NavItem } from "epubjs";
 
 export type ThemeType = IReactReaderStyle & {
@@ -19,6 +20,8 @@ interface IReaderInit {
 
 export function Reader(readerInit: IReaderInit) {
   const { location, setLocation, addTotalTime } = useStoreBook();
+  //@ts-expect-error &&&
+  const { storeFont } = useInterface();
   const rendition = useRef<Rendition | undefined>(undefined);
   const [startSession, setStartSession] = useState(Date.now());
   const [page, setPage] = useState<string>("Page 1 of 1");
@@ -66,18 +69,22 @@ export function Reader(readerInit: IReaderInit) {
         readerStyles={readerInit.theme}
         showToc={true} // показывает оглавление
         //tocChanged={(arr = setArrChapter(arr))} // когда читатель просканирует книгу, вы получите массив с главами
-        swipeable={true} // включает смахивание влево/вправо с помощью react-swipeable.
+        //swipeable={true} // включает смахивание влево/вправо с помощью react-swipeable.
         // epubOptions={{
         //   flow: "scrolled",
         //   manager: "continuous",
         // }}
+        // epubOptions={{
+        //   flow: "paginated",
+        // }}
+        pageTurnOnScroll={true} //Setting true for enabling page change on scroll ( Works neatly for paginated document, not for scrolled documents )
         getRendition={(_rendition) => {
           rendition.current = _rendition;
           rendition.current.themes.fontSize(readerInit.size + "px");
           rendition.current.themes.override("color", readerInit.color);
           rendition.current.themes.register("custom", {
             p: {
-              "font-family": `Montserrat`,
+              "font-family": storeFont,
             },
           });
           rendition.current.themes.select("custom");

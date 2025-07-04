@@ -83,22 +83,14 @@ export function Reader(readerInit: IReaderInit) {
           }
         }}
         readerStyles={readerInit.theme}
-        showToc={true} // показывает оглавление
-        //tocChanged={(arr = setArrChapter(arr))} // когда читатель просканирует книгу, вы получите массив с главами
-        //swipeable={true} // включает смахивание влево/вправо с помощью react-swipeable.
-        // epubOptions={{
-        //   flow: "scrolled",
-        //   manager: "continuous",
-        // }}
-        // epubOptions={{
-        //   flow: "paginated",
-        // }}
+        showToc={false} // показывает оглавление
         swipeable={window.screen.width <= 600 ? true : false} // включает смахивание влево/вправо с помощью react-swipeable.
         pageTurnOnScroll={window.screen.width > 600 ? true : false} //Setting true for enabling page change on scroll ( Works neatly for paginated document, not for scrolled documents )
         getRendition={(_rendition) => {
           rendition.current = _rendition;
           rendition.current.themes.fontSize(readerInit.size + "px");
           rendition.current.themes.override("color", readerInit.color);
+
           rendition.current.themes.register("custom", {
             p: {
               "font-family": storeFont,

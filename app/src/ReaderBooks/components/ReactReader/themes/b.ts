@@ -6,6 +6,7 @@ export const B_Theme: ThemeType = {
   arrow: {
     ...ReactReaderStyle.arrow,
     color: "white",
+    display: "none",
   },
   arrowHover: {
     ...ReactReaderStyle.arrowHover,

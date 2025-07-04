@@ -34,6 +34,8 @@ export function Reader(readerInit: IReaderInit) {
   const [startSession, setStartSession] = useState(Date.now());
   const [page, setPage] = useState<IReaderStatus>();
   const toc = useRef<NavItem[]>([]);
+  const WidthScreen = window.screen.width;
+  console.log(WidthScreen);
 
   useEffect(() => {
     console.log(`numberPage: ${page?.numberPage},
@@ -91,7 +93,8 @@ export function Reader(readerInit: IReaderInit) {
         // epubOptions={{
         //   flow: "paginated",
         // }}
-        pageTurnOnScroll={true} //Setting true for enabling page change on scroll ( Works neatly for paginated document, not for scrolled documents )
+        swipeable={window.screen.width <= 600 ? true : false} // включает смахивание влево/вправо с помощью react-swipeable.
+        pageTurnOnScroll={window.screen.width > 600 ? true : false} //Setting true for enabling page change on scroll ( Works neatly for paginated document, not for scrolled documents )
         getRendition={(_rendition) => {
           rendition.current = _rendition;
           rendition.current.themes.fontSize(readerInit.size + "px");

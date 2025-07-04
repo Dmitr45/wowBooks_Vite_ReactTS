@@ -3,6 +3,7 @@ import { ThemeType } from "../";
 
 export const A_Theme: ThemeType = {
   ...ReactReaderStyle,
+
   arrow: {
     ...ReactReaderStyle.arrow,
     color: "#fff",
@@ -11,6 +12,7 @@ export const A_Theme: ThemeType = {
   arrowHover: {
     ...ReactReaderStyle.arrowHover,
     color: "#fff",
+    display: "none",
   },
   readerArea: {
     ...ReactReaderStyle.readerArea,

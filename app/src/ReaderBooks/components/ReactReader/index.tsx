@@ -147,16 +147,19 @@ export function Reader(readerInit: IReaderInit) {
             body: {
               "width-max": "1000px !important",
               "column-width": "796px !important",
-              width: "100% !important",
+              //width: "100% !important",
             },
             button: {
               display: "none",
             },
-            div: {
-              position: "absolute",
-              width: "100vw !important",
-              inset: "0px 0px 0px 0px",
-            },
+
+            div: isMobile
+              ? {
+                  position: "absolute",
+                  width: "100vw !important",
+                  inset: "0px 0px 0px 0px",
+                }
+              : {},
           });
           rendition.current.themes.select("custom");
         }}

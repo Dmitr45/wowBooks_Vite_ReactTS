@@ -2,8 +2,9 @@ import { useRef, useEffect, useState } from "react";
 import { ReactReader, IReactReaderStyle } from "react-reader";
 import { type Rendition } from "epubjs";
 import { useStoreBook } from "../../store/storeBook";
-import { useInterface } from "../../store/storeInterface";
-import type { NavItem } from "epubjs";
+
+import type { NavItem, Contents } from "epubjs";
+import { Fonts } from "../../fonts/fonts.ts";
 
 export type ThemeType = IReactReaderStyle & {
   baseColor: string;
@@ -16,26 +17,24 @@ interface IReaderInit {
   size: number;
   location: number;
   color: string;
+  fontFamily: string;
 }
 
 interface IReaderStatus {
   numberPage: number;
   totalPage: number;
   idChapter: string | undefined;
-  totalChapter: number;
+  totalChapter?: number;
   nameChapter: string | undefined;
 }
 
 export function Reader(readerInit: IReaderInit) {
   const { location, setLocation, addTotalTime } = useStoreBook();
-  //@ts-expect-error &&&
-  const { storeFont } = useInterface();
+
   const rendition = useRef<Rendition | undefined>(undefined);
   const [startSession, setStartSession] = useState(Date.now());
   const [page, setPage] = useState<IReaderStatus>();
   const toc = useRef<NavItem[]>([]);
-  const WidthScreen = window.screen.width;
-  console.log(WidthScreen);
 
   useEffect(() => {
     console.log(`numberPage: ${page?.numberPage},
@@ -77,7 +76,6 @@ export function Reader(readerInit: IReaderInit) {
               numberPage: displayed.page,
               totalPage: displayed.page,
               idChapter: chapter?.id,
-              totalChapter: toc.current.length,
               nameChapter: chapter?.label,
             });
           }
@@ -90,10 +88,28 @@ export function Reader(readerInit: IReaderInit) {
           rendition.current = _rendition;
           rendition.current.themes.fontSize(readerInit.size + "px");
           rendition.current.themes.override("color", readerInit.color);
+          //===========================ADD FONTS===========================
+          _rendition.hooks.content.register((contents: Contents) => {
+            const document = contents.window.document;
+            console.log("document", document);
+            if (document) {
+              const css = Fonts;
+              const style = document.createElement("style");
+              style.appendChild(document.createTextNode(css));
+              document.head.appendChild(style);
+            }
+          });
+          //===============================================================
 
           rendition.current.themes.register("custom", {
+            h1: {
+              "font-family": readerInit.fontFamily,
+            },
             p: {
-              "font-family": storeFont,
+              "font-family": readerInit.fontFamily,
+            },
+            b: {
+              "font-family": readerInit.fontFamily,
             },
           });
           rendition.current.themes.select("custom");

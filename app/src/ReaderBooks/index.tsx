@@ -17,6 +17,8 @@ export function ReaderBooks() {
   const themeLabe = useInterface((state) => state.storeTheme);
   //@ts-expect-error&&&
   const isFullScreen = useInterface((state) => state.isFullScreen);
+  //@ts-expect-error&&&
+  const { storeFont } = useInterface();
 
   const [renderBook, setRenderBook] = useState(<>...</>);
 
@@ -53,9 +55,10 @@ export function ReaderBooks() {
         theme={theme}
         size={size}
         color={theme.baseColor}
+        fontFamily={storeFont}
       />
     );
-  }, [size, theme]);
+  }, [size, theme, storeFont]);
 
   const Push = useCallback(() => {
     return renderBook;

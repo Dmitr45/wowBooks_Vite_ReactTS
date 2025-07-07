@@ -3,7 +3,7 @@ import { persist, createJSONStorage } from "zustand/middleware";
 export interface IStoreInterface {
   storeFont:
     | "Montserrat"
-    | "Palitino"
+    | "Palatino"
     | "New York"
     | "Literata"
     | "Bookman"

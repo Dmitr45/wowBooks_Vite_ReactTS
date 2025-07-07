@@ -115,6 +115,7 @@ export function ModalSetting() {
           style={{
             backgroundColor: ThemesObj.b.baseBackground,
             color: ThemesObj.b.baseColor,
+            fontFamily: "Montserrat",
           }}
           onClick={() => {
             setStoreFont("Montserrat");
@@ -124,16 +125,17 @@ export function ModalSetting() {
         </div>
         <div
           className={
-            storeFont === "Palitino"
+            storeFont === "Palatino"
               ? " " + styles.borderFontFocus
               : styles.fontButton
           }
           style={{
             backgroundColor: ThemesObj.b.baseBackground,
             color: ThemesObj.b.baseColor,
+            fontFamily: "Palatino",
           }}
           onClick={() => {
-            setStoreFont("Palitino");
+            setStoreFont("Palatino");
           }}
         >
           Palitino
@@ -147,6 +149,7 @@ export function ModalSetting() {
           style={{
             backgroundColor: ThemesObj.b.baseBackground,
             color: ThemesObj.b.baseColor,
+            fontFamily: "New York",
           }}
           onClick={() => {
             setStoreFont("New York");
@@ -163,6 +166,7 @@ export function ModalSetting() {
           style={{
             backgroundColor: ThemesObj.b.baseBackground,
             color: ThemesObj.b.baseColor,
+            fontFamily: "Literata",
           }}
           onClick={() => {
             setStoreFont("Literata");
@@ -179,6 +183,7 @@ export function ModalSetting() {
           style={{
             backgroundColor: ThemesObj.b.baseBackground,
             color: ThemesObj.b.baseColor,
+            fontFamily: "Bookman",
           }}
           onClick={() => {
             setStoreFont("Bookman");
@@ -195,6 +200,7 @@ export function ModalSetting() {
           style={{
             backgroundColor: ThemesObj.b.baseBackground,
             color: ThemesObj.b.baseColor,
+            fontFamily: "Book Antiqua",
           }}
           onClick={() => {
             setStoreFont("Book Antiqua");

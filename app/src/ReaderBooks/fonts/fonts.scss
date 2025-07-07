@@ -1,9 +1,47 @@
-@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
-
-.montserrat {
-  font-family: "Montserrat", sans-serif;
+@font-face {
+  font-display: swap;
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 400;
+  src: url("/fonts/montserrat-v30-cyrillic_latin-regular.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
 
-.antic {
-  font-family: "Antic", sans-serif;
+@font-face {
+  font-display: swap;
+  font-family: "Palatino";
+  font-style: normal;
+  font-weight: 400;
+  src: url("/fonts/Palitino.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+@font-face {
+  font-display: swap;
+  font-family: "New York";
+  font-style: normal;
+  font-weight: 400;
+  src: url("/fonts/NewYork-Regular.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+@font-face {
+  font-display: swap;
+  font-family: "Literata";
+  font-style: normal;
+  font-weight: 400;
+  src: url("/fonts/literata-v39-cyrillic_latin-regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-display: swap;
+  font-family: "Bookman";
+  font-style: normal;
+  font-weight: 400;
+  src: url("/fonts/Bookman.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+@font-face {
+  font-display: swap;
+  font-family: "Book Antiqua";
+  font-style: normal;
+  font-weight: 400;
+  src: url("/fonts/ANTQUAB.ttf") format("ttf"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }

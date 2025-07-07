@@ -1,5 +1,5 @@
 import { useRef, useEffect, useState } from "react";
-import { ReactReader, IReactReaderStyle } from "react-reader";
+import { ReactReader, IReactReaderStyle, EpubView } from "react-reader";
 import { type Rendition } from "epubjs";
 import { useStoreBook } from "../../store/storeBook";
 
@@ -81,6 +81,10 @@ export function Reader(readerInit: IReaderInit) {
           }
         }}
         readerStyles={readerInit.theme}
+        epubOptions={{
+          allowPopups: true, // Adds `allow-popups` to sandbox-attribute
+          allowScriptedContent: true, // Adds `allow-scripts` to sandbox-attribute
+        }}
         showToc={false} // показывает оглавление
         swipeable={window.screen.width <= 600 ? true : false} // включает смахивание влево/вправо с помощью react-swipeable.
         pageTurnOnScroll={window.screen.width > 600 ? true : false} //Setting true for enabling page change on scroll ( Works neatly for paginated document, not for scrolled documents )
@@ -95,7 +99,7 @@ export function Reader(readerInit: IReaderInit) {
             if (document) {
               const css = Fonts;
               const style = document.createElement("style");
-              style.appendChild(document.createTextNode(css));
+              style.appendChild(document.createTextNode(css + "\n" + ""));
               document.head.appendChild(style);
             }
           });
@@ -110,6 +114,13 @@ export function Reader(readerInit: IReaderInit) {
             },
             b: {
               "font-family": readerInit.fontFamily,
+            },
+            body: {
+              "width-max": "1000px !important",
+              "column-width": "796px !important",
+            },
+            button: {
+              display: "none",
             },
           });
           rendition.current.themes.select("custom");

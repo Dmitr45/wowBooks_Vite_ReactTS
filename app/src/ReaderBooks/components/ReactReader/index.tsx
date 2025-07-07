@@ -1,5 +1,5 @@
 import { useRef, useEffect, useState } from "react";
-import { ReactReader, IReactReaderStyle, EpubView } from "react-reader";
+import { ReactReader, IReactReaderStyle } from "react-reader";
 import { type Rendition } from "epubjs";
 import { useStoreBook } from "../../store/storeBook";
 

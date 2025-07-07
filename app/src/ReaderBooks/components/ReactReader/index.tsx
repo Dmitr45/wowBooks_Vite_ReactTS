@@ -6,7 +6,6 @@ import { useMediaQuery } from "react-responsive";
 
 import type { NavItem, Contents } from "epubjs";
 import { Fonts } from "../../fonts/fonts.ts";
-import useInterval from "use-interval";
 
 export type ThemeType = IReactReaderStyle & {
   baseColor: string;

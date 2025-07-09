@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
-import style from "./reader.module.scss";
 import { useInterface } from "./store/storeInterface";
+
+
 import { ThemesObj } from "./components/ReactReader/themes/themes";
 import { HeaderReader } from "./components/Header/Header";
 import { MicroHeaderReader } from "./components/Header/MicroHeader";
@@ -9,88 +10,111 @@ import { Reader } from "./components/ReactReader";
 import { FooterReader } from "./components/Footer/Footer";
 
 export function ReaderBooks() {
-  const [size, setSize] = useState<number>(16);
-  const [theme, setTheme] = useState(ThemesObj.a);
-  //@ts-expect-error &&&
-  const storeFontSize = useInterface((state) => state.storeFontSize);
-  //@ts-expect-error &&&
-  const themeLabe = useInterface((state) => state.storeTheme);
-  //@ts-expect-error&&&
-  const isFullScreen = useInterface((state) => state.isFullScreen);
-  //@ts-expect-error&&&
-  const { storeFont } = useInterface();
+    const [size, setSize] = useState<number>(16);
+    const [theme, setTheme] = useState(ThemesObj.a);
+    const [location, setLocation] = useState<string>("1");
 
-  const [renderBook, setRenderBook] = useState(<>...</>);
+    // @ts-expect-error TS2322
+    const storeFontSize = useInterface((state) => state.storeFontSize);
+    // @ts-expect-error TS2322
+    const themeLabel = useInterface((state) => state.storeTheme);
+    // @ts-expect-error TS2322
+    const isFullScreen = useInterface((state) => state.isFullScreen);
+    // @ts-expect-error TS2322
+    const { storeFont } = useInterface();
 
-  useEffect(() => {
-    setTheme(() => {
-      switch (themeLabe) {
-        case "a":
-          return ThemesObj.a;
-          break;
-        case "b":
-          return ThemesObj.b;
-          break;
-        case "c":
-          return ThemesObj.c;
-          break;
-        case "d":
-          return ThemesObj.d;
-          break;
-        default:
-          return ThemesObj.a;
-      }
-    });
-  }, [themeLabe]);
+    useEffect(() => {
+        switch (themeLabel) {
+            case "a":
+                setTheme(ThemesObj.a);
+                break;
+            case "b":
+                setTheme(ThemesObj.b);
+                break;
+            case "c":
+                setTheme(ThemesObj.c);
+                break;
+            case "d":
+                setTheme(ThemesObj.d);
+                break;
+            default:
+                setTheme(ThemesObj.a);
+        }
+    }, [themeLabel]);
 
-  useEffect(() => {
-    setSize(storeFontSize);
-  }, [storeFontSize]);
+    useEffect(() => {
+        setSize(storeFontSize);
+    }, [storeFontSize]);
 
-  useEffect(() => {
-    setRenderBook(
-      <Reader
-        book={"/books/Upravlenie_Haosom.epub"}
-        location={1}
-        theme={theme}
-        size={size}
-        color={theme.baseColor}
-        fontFamily={storeFont}
-      />
-    );
-  }, [size, theme, storeFont]);
+    const HEADER_HEIGHT = isFullScreen ? 50 : 60;
+    const FOOTER_HEIGHT = isFullScreen ? 0 : 100;
+    const horizontalPadding = 15;
 
-  const Push = useCallback(() => {
-    return renderBook;
-  }, [renderBook]);
-
-  return (
-    <div
-      style={{
-        width: "100%",
-        height: "100%",
-        backgroundColor: theme.baseBackground,
-      }}
-    >
-      <div
-        className={style.readerContainer}
-        style={{
-          backgroundColor: theme.baseBackground,
-        }}
-      >
-        {isFullScreen ? <MicroHeaderReader /> : <HeaderReader />}
-
+    return (
         <div
-          className={style.readerContent}
-          style={{
-            backgroundColor: theme.baseBackground,
-            //flex: "0 0 100%",
-          }}
+            style={{
+                display: "flex",
+                flexDirection: "column",
+                height: "100vh",
+                backgroundColor: theme.baseBackground,
+            }}
         >
-          <Push />
+            <div
+                style={{
+                    position: "fixed",
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    height: HEADER_HEIGHT,
+                    paddingLeft: horizontalPadding,
+                    paddingRight: horizontalPadding,
+                    backgroundColor: theme.baseBackground,
+                    zIndex: 1000,
+                    boxSizing: "border-box",
+                }}
+            >
+                {isFullScreen ? <MicroHeaderReader /> : <HeaderReader />}
+            </div>
+
+            <main
+                style={{
+                    marginTop: HEADER_HEIGHT,
+                    marginBottom: FOOTER_HEIGHT,
+                    flexGrow: 1,
+                    overflowY: "auto",
+                    backgroundColor: theme.baseBackground,
+                }}
+            >
+                <Reader
+                    book={"/books/Upravlenie_Haosom.epub"}
+                    location={location}
+                    setLocation={setLocation}
+                    theme={theme}
+                    size={size}
+                    color={theme.baseColor}
+                    fontFamily={storeFont}
+                />
+            </main>
+
+            {!isFullScreen && (
+                <footer
+                    style={{
+                        position: "fixed",
+                        bottom: 0,
+                        left: 0,
+                        right: 0,
+                        height: FOOTER_HEIGHT,
+                        paddingLeft: horizontalPadding,
+                        paddingRight: horizontalPadding,
+                        backgroundColor: theme.baseBackground,
+                        zIndex: 1000,
+                        overflow: "hidden",
+                        boxSizing: "border-box",
+                    }}
+                >
+                    <FooterReader />
+                </footer>
+            )}
         </div>
-        {isFullScreen ? <></> : <FooterReader />}
-      </div>
-    </div>
-  );
+    );
 }

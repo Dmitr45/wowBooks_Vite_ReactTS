@@ -30,7 +30,7 @@ interface IReaderStatus {
 }
 
 export function Reader(readerInit: IReaderInit) {
-  const { location, setLocation, addTotalTime } = useStoreBook();
+  const { location, setLocation, addTotalTime, setProgress } = useStoreBook();
   const isMobile = useMediaQuery({ query: `(max-width: 600px)` });
 
   const rendition = useRef<Rendition | undefined>(undefined);
@@ -58,6 +58,17 @@ export function Reader(readerInit: IReaderInit) {
     return () => clearInterval(timer);
   }, [addTotalTime, startSession]);
 
+  useEffect(() => {
+    const nPage: number = page ? page.numberPage : 0;
+    const nTotal: number = page ? page?.totalPage : 0;
+    if (nPage !== 0 && nTotal !== 0) {
+      const percent = page
+        ? Math.floor((page.numberPage * 100) / page?.totalPage)
+        : 0;
+      setProgress(percent < 100 ? percent : 100);
+    }
+  }, [page]);
+
   return (
     <div
       style={{
@@ -76,7 +87,7 @@ export function Reader(readerInit: IReaderInit) {
             const chapter = toc.current.find((item) => item.href === href);
             setPage({
               numberPage: displayed.page,
-              totalPage: displayed.page,
+              totalPage: displayed.total,
               idChapter: chapter?.id,
               nameChapter: chapter?.label,
             });
@@ -101,6 +112,7 @@ export function Reader(readerInit: IReaderInit) {
         showToc={false} // показывает оглавление
         //swipeable={window.screen.width <= 600 ? true : false} // включает смахивание влево/вправо с помощью react-swipeable.
         //pageTurnOnScroll={window.screen.width > 600 ? true : false} // Включает перелистывание постранично
+
         getRendition={(_rendition) => {
           rendition.current = _rendition;
           rendition.current.themes.fontSize(readerInit.size + "px");

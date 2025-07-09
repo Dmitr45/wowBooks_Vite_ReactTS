@@ -8,7 +8,7 @@ import { MicroHeaderReader } from "./components/Header/MicroHeader";
 import { Reader } from "./components/ReactReader";
 import { FooterReader } from "./components/Footer/Footer";
 
-export function ReaderBooks() {
+export function ReaderBooks(props: { linkBook: string }) {
   const [size, setSize] = useState<number>(16);
   const [theme, setTheme] = useState(ThemesObj.a);
   //@ts-expect-error &&&
@@ -50,7 +50,7 @@ export function ReaderBooks() {
   useEffect(() => {
     setRenderBook(
       <Reader
-        book={"/books/Upravlenie_Haosom.epub"}
+        book={props.linkBook}
         location={1}
         theme={theme}
         size={size}

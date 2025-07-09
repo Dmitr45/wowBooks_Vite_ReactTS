@@ -87,22 +87,25 @@ export function Reader(readerInit: IReaderInit) {
           !isMobile
             ? {
                 allowPopups: true, // Adds `allow-popups` to sandbox-attribute
-                allowScriptedContent: true, // Adds `allow-scripts` to sandbox-attribute
+                //allowScriptedContent: true, // Adds `allow-scripts` to sandbox-attribute
+                flow: "scrolled",
+                manager: "continuous",
               }
             : {
                 allowPopups: true, // Adds `allow-popups` to sandbox-attribute
-                allowScriptedContent: true, // Adds `allow-scripts` to sandbox-attribute
+                //allowScriptedContent: true, // Adds `allow-scripts` to sandbox-attribute
                 flow: "scrolled",
                 manager: "continuous",
               }
         }
         showToc={false} // показывает оглавление
         //swipeable={window.screen.width <= 600 ? true : false} // включает смахивание влево/вправо с помощью react-swipeable.
-        pageTurnOnScroll={window.screen.width > 600 ? true : false} //Setting true for enabling page change on scroll ( Works neatly for paginated document, not for scrolled documents )
+        //pageTurnOnScroll={window.screen.width > 600 ? true : false} // Включает перелистывание постранично
         getRendition={(_rendition) => {
           rendition.current = _rendition;
           rendition.current.themes.fontSize(readerInit.size + "px");
           rendition.current.themes.override("color", readerInit.color);
+
           //===========================ADD FONTS===========================
           _rendition.hooks.content.register((contents: Contents) => {
             const document = contents.window.document;
@@ -110,7 +113,7 @@ export function Reader(readerInit: IReaderInit) {
             if (document) {
               const css = Fonts;
               const style = document.createElement("style");
-              style.appendChild(document.createTextNode(css + "\n"));
+              style.appendChild(document.createTextNode(css));
               document.head.appendChild(style);
             }
           });
@@ -141,7 +144,7 @@ export function Reader(readerInit: IReaderInit) {
                   position: "absolute",
                   left: "-50px",
                 }
-              : { "column-width": "796px !important" },
+              : { "column-width": "796px !important", overflow: "hidden" },
             button: {
               display: "none",
             },

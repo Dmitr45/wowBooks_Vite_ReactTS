@@ -8,6 +8,7 @@ import { useInterface } from "../../store/storeInterface";
 import { useStoreBook } from "../../store/storeBook";
 import { SettingsIcon, BeckIcon, TopIcon, ClockIcon, LIcon } from "../Svg/icon";
 import { ModalSetting } from "../ModalSetting/";
+import { ProgressBar } from "../ProgressBar/index.tsx";
 
 export function HeaderReader() {
   const [modalIsOpen, setModalIsOpen] = useState(false);
@@ -20,7 +21,7 @@ export function HeaderReader() {
 
   //@ts-expect-error&&&
   const { toggleScreen } = useInterface();
-  const { resetTotalTime, titleChapter } = useStoreBook();
+  const { resetTotalTime, titleChapter, progress } = useStoreBook();
 
   return (
     <div className={styles.headerContainer}>
@@ -49,9 +50,11 @@ export function HeaderReader() {
         >
           <SettingsIcon />
         </div>
+        <div className={styles.titleGap}></div>
         <div className={styles.headerTitle + " " + styles.textBackground}>
           {titleChapter}
         </div>
+
         <div className={styles.clock}>
           <div className={styles.button} onClick={resetTotalTime}>
             <ClockIcon />
@@ -67,6 +70,21 @@ export function HeaderReader() {
           <span>
             <Coin />
           </span>
+        </div>
+      </div>
+      <div className={styles.progress}>
+        <div
+          style={{
+            margin: "0 auto",
+            width: "20px",
+            textAlign: "center",
+            padding: "2px",
+          }}
+        >
+          <span className={styles.textProgress}>{progress}%</span>
+        </div>
+        <div className={styles.progressBar}>
+          <ProgressBar progress={progress} />
         </div>
       </div>
       <div style={{ backgroundColor: "blue" }}>

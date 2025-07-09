@@ -117,6 +117,9 @@ export function Reader(readerInit: IReaderInit) {
           //===============================================================
 
           rendition.current.themes.register("custom", {
+            iframe: {
+              width: "calc(100vw + 100px) !important",
+            },
             h1: {
               "font-family": readerInit.fontFamily,
             },
@@ -131,11 +134,14 @@ export function Reader(readerInit: IReaderInit) {
             html: {
               width: "100% !important",
             },
-            body: {
-              "width-max": "1000px !important",
-              "column-width": "796px !important",
-              //width: "100% !important",
-            },
+            body: isMobile
+              ? {
+                  "width-max": "600px !important",
+                  width: "calc(100vw + 100px) !important",
+                  position: "absolute",
+                  left: "-50px",
+                }
+              : { "column-width": "796px !important" },
             button: {
               display: "none",
             },
@@ -143,7 +149,7 @@ export function Reader(readerInit: IReaderInit) {
             div: isMobile
               ? {
                   position: "absolute",
-                  width: "100vw !important",
+                  width: "calc(100vw + 100px) !important",
                   inset: "0px 0px 0px 0px",
                 }
               : {},

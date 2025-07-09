@@ -9,6 +9,8 @@ export interface IStoreBook {
   resetTotalTime: () => void; // reset store
   arrChapter: string[];
   setArrChapter: (arr: string[]) => void; // set array of chapters
+  titleChapter: string;
+  setTitleChapter: (str: string) => void;
 }
 
 export const useStoreBook = create<IStoreBook>()(
@@ -25,6 +27,8 @@ export const useStoreBook = create<IStoreBook>()(
       setLocation: (location: number) => set({ location: location }),
       arrChapter: [], // array of chapters
       setArrChapter: (arr: any[]) => set({ arrChapter: arr }),
+      titleChapter: "Управление хаосом",
+      setTitleChapter: (str: string) => set({ titleChapter: str }),
     }),
     {
       name: "storeBook",

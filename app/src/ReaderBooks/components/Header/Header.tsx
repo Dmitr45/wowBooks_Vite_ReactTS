@@ -20,7 +20,7 @@ export function HeaderReader() {
 
   //@ts-expect-error&&&
   const { toggleScreen } = useInterface();
-  const { resetTotalTime } = useStoreBook();
+  const { resetTotalTime, titleChapter } = useStoreBook();
 
   return (
     <div className={styles.headerContainer}>
@@ -50,7 +50,7 @@ export function HeaderReader() {
           <SettingsIcon />
         </div>
         <div className={styles.headerTitle + " " + styles.textBackground}>
-          Title
+          {titleChapter}
         </div>
         <div className={styles.clock}>
           <div className={styles.button} onClick={resetTotalTime}>

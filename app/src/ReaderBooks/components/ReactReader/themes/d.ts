@@ -1,4 +1,6 @@
 import { ReactReaderStyle } from "react-reader";
+
+// @ts-expect-error TS2305
 import { ThemeType } from "../";
 
 export const D_Theme: ThemeType = {

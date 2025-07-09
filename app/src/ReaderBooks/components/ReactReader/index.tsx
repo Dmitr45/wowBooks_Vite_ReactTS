@@ -1,162 +1,228 @@
-import { useRef, useEffect, useState } from "react";
-import { ReactReader, IReactReaderStyle } from "react-reader";
-import { type Rendition } from "epubjs";
-import { useStoreBook } from "../../store/storeBook";
+import { ReactReader, IReactReaderStyle, IEpubViewStyle } from "react-reader";
+import { useRef } from "react";
 import { useMediaQuery } from "react-responsive";
+import type { Rendition, Contents } from "epubjs";
 
-import type { NavItem, Contents } from "epubjs";
-import { Fonts } from "../../fonts/fonts.ts";
-
-export type ThemeType = IReactReaderStyle & {
-  baseColor: string;
-  baseBackground: string;
-};
-
-interface IReaderInit {
-  book: string;
-  theme: ThemeType;
-  size: number;
-  location: number;
-  color: string;
-  fontFamily: string;
+interface ReaderProps {
+    book: string;
+    size: number;
+    color: string;
+    fontFamily: string;
+    theme: { baseBackground: string };
+    location: string;
+    setLocation: (loc: string) => void;
 }
 
-interface IReaderStatus {
-  numberPage: number;
-  totalPage: number;
-  idChapter: string | undefined;
-  totalChapter?: number;
-  nameChapter: string | undefined;
-}
+export function Reader({
+                           book,
+                           size,
+                           color,
+                           // fontFamily,
+                           theme,
+                           location,
+                           setLocation,
+                       }: ReaderProps) {
+    const rendition = useRef<Rendition | null>(null);
+    const isMobile = useMediaQuery({ query: "(max-width: 600px)" });
 
-export function Reader(readerInit: IReaderInit) {
-  const { location, setLocation, addTotalTime } = useStoreBook();
-  const isMobile = useMediaQuery({ query: `(max-width: 600px)` });
+    const readerStyles: IReactReaderStyle = {
+        container: {
+            width: "100%",
+            height: "100%",
+            background: theme.baseBackground,
+        },
+        containerExpanded: {
+            height: "100%",
+        },
+        reader: {
+            height: "100%",
+        },
+        swipeWrapper: {
+            height: "100%",
+        },
+        readerArea: {
+            margin: 0,
+            padding: 0,
+            overflow: "auto",
+            height: "100%",
+        },
+        prev: {},
+        next: {},
+        toc: {},
+        tocBackground: {},
+        arrow: {},
+        arrowHover: {},
+        titleArea: { display: "none" },
+        tocArea: { display: "none" },
 
-  const rendition = useRef<Rendition | undefined>(undefined);
-  const [startSession, setStartSession] = useState(Date.now());
-  const [page, setPage] = useState<IReaderStatus>();
-  const toc = useRef<NavItem[]>([]);
+        tocAreaButton: {},
+        tocButton: {},
+        tocButtonExpanded: {},
+        tocButtonBar: {},
+        tocButtonBarTop: {},
+        tocButtonBottom: {},
+        loadingView: {},
+    };
+    const epubViewStyles: IEpubViewStyle = {
+        viewHolder: {
+            margin: 0,
+            padding: 0,
+            width: "100%",
+            height: "100%",
+            boxSizing: "border-box",
+            overflow: "auto",
+        },
+        view: {
+            margin: 0,
+            padding: 0,
+            width: "100%",
+            height: "100%",
+            boxSizing: "border-box",
+        },
+    };
 
-  useEffect(() => {
-    console.log(`numberPage: ${page?.numberPage},
-      totalPage: ${page?.totalPage},
-      idChapter: ${page?.idChapter},
-      totalChapter: ${page?.totalChapter},
-      nameChapter: ${page?.nameChapter}`);
-  }, [location]);
+    return (
+        <div
+            style={{
+                width: "100%",
+                height: "100%",
+                backgroundColor: theme.baseBackground,
+                overflow: "hidden",
+            }}
+        >
+            <ReactReader
+                url={book}
+                location={location || ""}
+                locationChanged={setLocation}
+                showToc={false}
+                epubOptions={{
+                    flow: "scrolled",
+                    manager: "continuous",
+                    allowPopups: true,
+                    allowScriptedContent: true,
+                }}
+                readerStyles={readerStyles}
+                epubViewStyles={epubViewStyles}
+                getRendition={(renditionInstance) => {
+                    rendition.current = renditionInstance;
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      const currentTime = Date.now();
-      if (currentTime > startSession) {
-        addTotalTime(currentTime - startSession);
-      }
-      setStartSession(currentTime);
-    }, 1000);
+                    renditionInstance.themes.fontSize(`${size}px`);
+                    renditionInstance.themes.override("color", color);
 
-    return () => clearInterval(timer);
-  }, [addTotalTime, startSession]);
+                    renditionInstance.themes.register("custom", {
+                        "*": {
+                            boxSizing: "border-box !important",
+                            fontFamily: "Montserrat, sans-serif !important",
+                        },
+                        html: {
+                            fontFamily: "Montserrat, sans-serif !important",
+                        },
+                        body: {
+                            fontFamily: "Montserrat, sans-serif !important",
+                            margin: "0 !important",
+                            padding: isMobile ? "0 10px" : "0 50px",
+                            background: "transparent !important",
+                            color,
+                            textAlign: isMobile ? "left" : "center",
+                        },
+                        h1: {
+                            textAlign: isMobile ? "left" : "center",
+                            fontFamily: "Montserrat, sans-serif !important",
+                            padding: "20px 0",
+                        },
+                        h2: {
+                            textAlign: isMobile ? "left" : "center",
+                            fontFamily: "Montserrat, sans-serif !important",
+                        },
+                        h3: {
+                            textAlign: isMobile ? "left" : "center",
+                            fontFamily: "Montserrat, sans-serif !important",
+                        },
+                        h4: {
+                            textAlign: isMobile ? "left" : "center",
+                            fontFamily: "Montserrat, sans-serif !important",
+                        },
+                        p: {
+                            textAlign: isMobile ? "left" : "center",
+                            fontFamily: "Montserrat, sans-serif !important",
+                        },
+                        div: {
+                            textAlign: isMobile ? "left" : "center",
+                            fontFamily: "Montserrat, sans-serif !important",
+                        },
+                        section: {
+                            textAlign: isMobile ? "left" : "center",
+                            fontFamily: "Montserrat, sans-serif !important",
+                        },
+                        article: {
+                            textAlign: isMobile ? "left" : "center",
+                            fontFamily: "Montserrat, sans-serif !important",
+                        },
+                        ".body_head": {
+                            textAlign: isMobile ? "left" : "center",
+                            display: "block",
+                            margin: "0 auto",
+                            padding: "20px 0",
+                            fontFamily: "Montserrat, sans-serif !important",
+                        },
+                        main: {
+                            padding: isMobile ? "0 10px" : "0 50px",
+                            margin: "0 auto",
+                            maxWidth: isMobile ? "100%" : "800px",
+                            fontFamily: "Montserrat, sans-serif !important",
+                        },
+                    });
 
-  return (
-    <div
-      style={{
-        height: "100%",
-        backgroundColor: readerInit.theme.baseBackground,
-      }}
-    >
-      <ReactReader
-        url={readerInit.book}
-        location={location} //{readerInit.location}
-        locationChanged={(loc: string) => {
-          //@ts-expect-error&&&
-          setLocation(loc);
-          if (rendition.current && toc.current) {
-            const { displayed, href } = rendition.current.location.start;
-            const chapter = toc.current.find((item) => item.href === href);
-            setPage({
-              numberPage: displayed.page,
-              totalPage: displayed.page,
-              idChapter: chapter?.id,
-              nameChapter: chapter?.label,
-            });
-          }
-        }}
-        readerStyles={readerInit.theme}
-        epubOptions={
-          !isMobile
-            ? {
-                allowPopups: true, // Adds `allow-popups` to sandbox-attribute
-                allowScriptedContent: true, // Adds `allow-scripts` to sandbox-attribute
-              }
-            : {
-                allowPopups: true, // Adds `allow-popups` to sandbox-attribute
-                allowScriptedContent: true, // Adds `allow-scripts` to sandbox-attribute
-                flow: "scrolled",
-                manager: "continuous",
-              }
+                    renditionInstance.themes.select("custom");
+
+                    renditionInstance.hooks.content.register((contents: Contents) => {
+                        const doc = contents.document;
+
+                        Array.from(doc.querySelectorAll("link[rel='stylesheet']")).forEach((el) => el.remove());
+
+                        const style = doc.createElement("style");
+                        style.innerHTML = `
+        @font-face {
+            font-family: "Montserrat";
+            src: url("/fonts/montserrat-v30-cyrillic_latin-regular.woff2") format("woff2");
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
         }
-        showToc={false} // показывает оглавление
-        //swipeable={window.screen.width <= 600 ? true : false} // включает смахивание влево/вправо с помощью react-swipeable.
-        pageTurnOnScroll={window.screen.width > 600 ? true : false} //Setting true for enabling page change on scroll ( Works neatly for paginated document, not for scrolled documents )
-        getRendition={(_rendition) => {
-          rendition.current = _rendition;
-          rendition.current.themes.fontSize(readerInit.size + "px");
-          rendition.current.themes.override("color", readerInit.color);
-          //===========================ADD FONTS===========================
-          _rendition.hooks.content.register((contents: Contents) => {
-            const document = contents.window.document;
-            console.log("document", document);
-            if (document) {
-              const css = Fonts;
-              const style = document.createElement("style");
-              style.appendChild(document.createTextNode(css + "\n"));
-              document.head.appendChild(style);
-            }
-          });
-          //===============================================================
+        html, body, * {
+            font-family: "Montserrat", sans-serif !important;
+        }
+    `;
+                        doc.head.appendChild(style);
+                        doc.documentElement.style.margin = "0";
+                        doc.documentElement.style.padding = "0";
+                        doc.body.style.margin = "0";
+                        doc.body.style.padding = "0";
 
-          rendition.current.themes.register("custom", {
-            iframe: {
-              width: "calc(100vw + 100px) !important",
-            },
-            h1: {
-              "font-family": readerInit.fontFamily,
-            },
-            p: {
-              "font-family": readerInit.fontFamily,
-              "text-align": "left",
-              "margin-top": "2em !important",
-            },
-            b: {
-              "font-family": readerInit.fontFamily,
-            },
-            html: {
-              width: "100% !important",
-            },
-            body: isMobile
-              ? {
-                  "width-max": "600px !important",
-                  width: "calc(100vw + 100px) !important",
-                  position: "absolute",
-                  left: "-50px",
-                }
-              : { "column-width": "796px !important" },
-            button: {
-              display: "none",
-            },
+                        const textElements = doc.querySelectorAll("p, div, section, article");
+                        textElements.forEach((el) => {
+                            (el as HTMLElement).style.textAlign = isMobile ? "left" : "center";
+                        });
 
-            div: isMobile
-              ? {
-                  position: "absolute",
-                  width: "calc(100vw + 100px) !important",
-                  inset: "0px 0px 0px 0px",
-                }
-              : {},
-          });
-          rendition.current.themes.select("custom");
-        }}
-      />
-    </div>
-  );
+                        const mainEl = doc.querySelector("main");
+                        if (mainEl) {
+                            (mainEl as HTMLElement).style.padding = isMobile ? "0 10px" : "0 50px";
+                            if (!isMobile) {
+                                (mainEl as HTMLElement).style.margin = "0 auto";
+                                (mainEl as HTMLElement).style.maxWidth = "800px";
+                            }
+                        }
+
+                        const h1 = doc.querySelector("h1.body_head");
+                        if (h1) {
+                            const el = h1 as HTMLElement;
+                            el.style.setProperty("text-align", isMobile ? "left" : "center", "important");
+                            el.style.setProperty("margin", "0 auto", "important");
+                            el.style.setProperty("display", "block", "important");
+                        }
+                    });
+                }}
+            />
+        </div>
+    );
 }

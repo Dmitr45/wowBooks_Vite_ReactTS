@@ -1,5 +1,5 @@
 .headerContainer {
-  flex: 0 1 83px;
+  flex: 0 0 83px;
   display: flex;
   flex-direction: row;
   z-index: 200;
@@ -8,8 +8,8 @@
   width: 100%;
   background: radial-gradient(
     76.09% 100% at 50% 0,
-    rgba(57, 33, 48, 0.5) 0,
-    rgba(23, 6, 18, 0.5) 100%
+    rgba(57, 33, 48, 1) 0,
+    rgba(23, 6, 18, 1) 100%
   );
   backdrop-filter: blur(6.8px);
   border-right: 2px solid #634357;
@@ -102,12 +102,6 @@
 }
 
 .modalOverlay {
-  // background: radial-gradient(
-  //   76.09% 100% at 50% 0,
-  //   rgba(57, 33, 48, 0.5) 0,
-  //   rgba(23, 6, 18, 0.5) 100%
-  // );
-
   backdrop-filter: blur(0px);
   position: fixed;
   top: 0px;
@@ -155,8 +149,8 @@
   border-radius: 33px;
   background: radial-gradient(
     76.09% 100% at 50% 0,
-    rgba(57, 33, 48, 0.75) 0,
-    rgba(23, 6, 18, 0.75) 100%
+    rgba(57, 33, 48, 1) 0,
+    rgba(23, 6, 18, 1) 100%
   );
   backdrop-filter: blur(6.8px);
   &:focus {

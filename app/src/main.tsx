@@ -13,7 +13,7 @@ registerSW({
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <main className={mainStyle.container}>
-      <ReaderBooks linkBook={"/books/Upravlenie_Haosom.epub"} />
+      <ReaderBooks linkBook={"/books/57.epub"} />
     </main>
   </StrictMode>
 );

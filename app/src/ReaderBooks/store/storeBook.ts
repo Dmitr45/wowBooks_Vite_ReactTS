@@ -4,8 +4,8 @@ import { persist, createJSONStorage } from "zustand/middleware";
 export interface IStoreBook {
   totalTime: number;
   addTotalTime: (time: number) => void;
-  location: number;
-  setLocation: (location: number) => void;
+  location: string; // current location in book
+  setLocation: (location: string) => void; // set current location in book
   resetTotalTime: () => void; // reset store
   arrChapter: string[];
   setArrChapter: (arr: string[]) => void; // set array of chapters
@@ -25,8 +25,8 @@ export const useStoreBook = create<IStoreBook>()(
       totalTime: 0, //
       addTotalTime: (msec: number) =>
         set({ totalTime: get().totalTime + msec }), // add msec
-      location: 1,
-      setLocation: (location: number) => set({ location: location }),
+      location: "1", // current location in book
+      setLocation: (location: string) => set({ location: location }),
       arrChapter: [], // array of chapters
       setArrChapter: (arr: any[]) => set({ arrChapter: arr }),
       titleChapter: "Управление хаосом",

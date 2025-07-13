@@ -1,25 +1,23 @@
 import { useRef, useEffect, useState } from "react";
-import { ReactReader, IReactReaderStyle } from "react-reader";
-import { type Rendition } from "epubjs";
+import { ReactReader, IReactReaderStyle, IEpubViewStyle } from "react-reader";
+import { type Rendition, Contents, NavItem } from "epubjs";
 import { useStoreBook } from "../../store/storeBook";
 import { useMediaQuery } from "react-responsive";
-
-import type { NavItem, Contents } from "epubjs";
 import { Fonts } from "../../fonts/fonts.ts";
+
+interface IReaderProps {
+  book: string;
+  theme: ThemeType;
+  size: number;
+
+  color: string;
+  fontFamily: string;
+}
 
 export type ThemeType = IReactReaderStyle & {
   baseColor: string;
   baseBackground: string;
 };
-
-interface IReaderInit {
-  book: string;
-  theme: ThemeType;
-  size: number;
-  location: number;
-  color: string;
-  fontFamily: string;
-}
 
 interface IReaderStatus {
   numberPage: number;
@@ -29,14 +27,79 @@ interface IReaderStatus {
   nameChapter: string | undefined;
 }
 
-export function Reader(readerInit: IReaderInit) {
-  const { location, setLocation, addTotalTime, setProgress } = useStoreBook();
-  const isMobile = useMediaQuery({ query: `(max-width: 600px)` });
-
+export function Reader({ book, size, color, fontFamily, theme }: IReaderProps) {
   const rendition = useRef<Rendition | undefined>(undefined);
+  const isMobile = useMediaQuery({ query: "(max-width: 600px)" });
+  //============================================================
+  const { location, setLocation, addTotalTime, setProgress } = useStoreBook();
   const [startSession, setStartSession] = useState(Date.now());
   const [page, setPage] = useState<IReaderStatus>();
   const toc = useRef<NavItem[]>([]);
+  //============================================================
+  const readerStyles: IReactReaderStyle = {
+    container: {
+      width: "100%",
+      maxHeight: "100%",
+      height: "100%",
+      background: theme.baseBackground,
+      overflow: "hidden !important",
+    },
+    containerExpanded: {
+      height: "100%",
+      overflow: "hidden",
+    },
+    reader: {
+      height: "100%",
+      overflow: "hidden",
+    },
+    swipeWrapper: {
+      height: "100%",
+      overflow: "hidden",
+    },
+    readerArea: {
+      margin: 0,
+      padding: 0,
+
+      height: "100%",
+      overflow: "hidden !important",
+    },
+    prev: {},
+    next: {},
+    toc: {},
+    tocBackground: {},
+    arrow: {},
+    arrowHover: {},
+    titleArea: { display: "none" },
+    tocArea: { display: "none" },
+
+    tocAreaButton: {},
+    tocButton: {},
+    tocButtonExpanded: {},
+    tocButtonBar: {},
+    tocButtonBarTop: {},
+    tocButtonBottom: {},
+    loadingView: {},
+  };
+  //============================================================
+  const epubViewStyles: IEpubViewStyle = {
+    viewHolder: {
+      margin: 0,
+      padding: 0,
+      width: "100%",
+      height: "100%",
+      boxSizing: "border-box",
+      overflow: "hidden",
+    },
+    view: {
+      margin: 0,
+      padding: 0,
+      width: "100%",
+      height: "100%",
+      boxSizing: "border-box",
+      overflow: "hidden",
+    },
+  };
+  //============================================================
 
   useEffect(() => {
     console.log(`numberPage: ${page?.numberPage},
@@ -73,14 +136,15 @@ export function Reader(readerInit: IReaderInit) {
     <div
       style={{
         height: "100%",
-        backgroundColor: readerInit.theme.baseBackground,
+        backgroundColor: theme.baseBackground,
+        width: "100%",
+        overflow: "hidden",
       }}
     >
       <ReactReader
-        url={readerInit.book}
-        location={location} //{readerInit.location}
+        url={book}
+        location={location || ""}
         locationChanged={(loc: string) => {
-          //@ts-expect-error&&&
           setLocation(loc);
           if (rendition.current && toc.current) {
             const { displayed, href } = rendition.current.location.start;
@@ -93,7 +157,173 @@ export function Reader(readerInit: IReaderInit) {
             });
           }
         }}
-        readerStyles={readerInit.theme}
+        showToc={false}
+        epubOptions={{
+          flow: "scrolled",
+          manager: "continuous",
+          allowPopups: true,
+          allowScriptedContent: true,
+        }}
+        readerStyles={readerStyles}
+        epubViewStyles={epubViewStyles}
+        getRendition={(renditionInstance) => {
+          rendition.current = renditionInstance;
+
+          renditionInstance.themes.fontSize(`${size}px`);
+          renditionInstance.themes.override("color", color);
+          renditionInstance.themes.register("custom", {
+            "*": {
+              boxSizing: "border-box !important",
+              fontFamily: fontFamily + " !important",
+              overflow: "hidden",
+            },
+            html: {
+              fontFamily: fontFamily,
+              overflow: "hidden",
+            },
+            body: {
+              fontFamily: fontFamily,
+              margin: "0 !important",
+              padding: isMobile ? "0 10px" : "0 50px",
+              background: "transparent !important",
+              color,
+              textAlign: isMobile ? "left" : "left",
+              overflow: "hidden",
+            },
+            h1: {
+              textAlign: isMobile ? "center" : "center",
+              fontFamily: fontFamily,
+              padding: "20px 0",
+            },
+            h2: {
+              textAlign: isMobile ? "center" : "center",
+              fontFamily: fontFamily,
+            },
+            h3: {
+              textAlign: isMobile ? "center" : "center",
+              fontFamily: fontFamily,
+            },
+            h4: {
+              textAlign: isMobile ? "center" : "center",
+              fontFamily: fontFamily,
+            },
+            p: {
+              textAlign: isMobile ? "left" : "left",
+              fontFamily: fontFamily,
+            },
+            div: {
+              textAlign: isMobile ? "left" : "left",
+              fontFamily: fontFamily,
+              overflow: "hidden",
+            },
+            section: {
+              textAlign: isMobile ? "left" : "left",
+              fontFamily: fontFamily,
+              overflow: "hidden",
+            },
+            article: {
+              textAlign: isMobile ? "left" : "left",
+              fontFamily: fontFamily,
+            },
+            ".body_head": {
+              textAlign: isMobile ? "left" : "left",
+              display: "block",
+              margin: "0 auto",
+              padding: "20px 0",
+              fontFamily: fontFamily,
+            },
+            main: {
+              padding: isMobile ? "0 10px" : "0 50px",
+              margin: "0 auto",
+              maxWidth: isMobile ? "100%" : "800px",
+              fontFamily: fontFamily,
+              overflow: "hidden",
+            },
+          });
+
+          renditionInstance.themes.select("custom");
+          //===========================ADD FONTS===========================
+          renditionInstance.hooks.content.register((contents: Contents) => {
+            const document = contents.window.document;
+            console.log("document", document);
+            if (document) {
+              const css = Fonts;
+              const style = document.createElement("style");
+              style.appendChild(document.createTextNode(css));
+              document.head.appendChild(style);
+            }
+          });
+          //===============================================================
+          renditionInstance.hooks.content.register((contents: Contents) => {
+            const doc = contents.document;
+
+            Array.from(doc.querySelectorAll("link[rel='stylesheet']")).forEach(
+              (el) => el.remove()
+            );
+
+            const style = doc.createElement("style");
+            style.innerHTML = ` html, body, * {
+            font-family: ${fontFamily} !important;
+                }
+
+            `;
+
+            doc.head.appendChild(style);
+            doc.documentElement.style.margin = "0";
+            doc.documentElement.style.padding = "0";
+            doc.body.style.margin = "0";
+            doc.body.style.padding = "0";
+
+            const textElements = doc.querySelectorAll(
+              "p, div, section, article"
+            );
+            textElements.forEach((el) => {
+              (el as HTMLElement).style.textAlign = isMobile ? "left" : "left";
+            });
+
+            const mainEl = doc.querySelector("main");
+            if (mainEl) {
+              (mainEl as HTMLElement).style.padding = isMobile
+                ? "0 10px"
+                : "0 50px";
+              if (!isMobile) {
+                (mainEl as HTMLElement).style.margin = "0 auto";
+                (mainEl as HTMLElement).style.maxWidth = "800px";
+              }
+            }
+
+            const h1 = doc.querySelector("h1.body_head");
+            if (h1) {
+              const el = h1 as HTMLElement;
+              el.style.setProperty(
+                "text-align",
+                isMobile ? "left" : "center",
+                "important"
+              );
+              el.style.setProperty("margin", "0 auto", "important");
+              el.style.setProperty("display", "block", "important");
+            }
+          });
+        }}
+      />
+      {/*================================================================*/}
+      {/* <ReactReader
+        url={book}
+        location={location} //{location}
+        locationChanged={(loc: string) => {
+          setLocation(loc);
+          if (rendition.current && toc.current) {
+            const { displayed, href } = rendition.current.location.start;
+            const chapter = toc.current.find((item) => item.href === href);
+            setPage({
+              numberPage: displayed.page,
+              totalPage: displayed.total,
+              idChapter: chapter?.id,
+              nameChapter: chapter?.label,
+            });
+          }
+        }}
+        readerStyles={theme}
         epubOptions={
           !isMobile
             ? {
@@ -115,8 +345,8 @@ export function Reader(readerInit: IReaderInit) {
 
         getRendition={(_rendition) => {
           rendition.current = _rendition;
-          rendition.current.themes.fontSize(readerInit.size + "px");
-          rendition.current.themes.override("color", readerInit.color);
+          rendition.current.themes.fontSize(size + "px");
+          rendition.current.themes.override("color", color);
 
           //===========================ADD FONTS===========================
           _rendition.hooks.content.register((contents: Contents) => {
@@ -136,15 +366,15 @@ export function Reader(readerInit: IReaderInit) {
               width: "calc(100vw + 100px) !important",
             },
             h1: {
-              "font-family": readerInit.fontFamily,
+              "font-family": fontFamily,
             },
             p: {
-              "font-family": readerInit.fontFamily,
+              "font-family": fontFamily,
               "text-align": "left",
               "margin-top": "2em !important",
             },
             b: {
-              "font-family": readerInit.fontFamily,
+              "font-family": fontFamily,
             },
             html: {
               width: "100% !important",
@@ -171,7 +401,7 @@ export function Reader(readerInit: IReaderInit) {
           });
           rendition.current.themes.select("custom");
         }}
-      />
+      /> */}
     </div>
   );
 }

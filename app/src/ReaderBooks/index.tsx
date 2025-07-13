@@ -46,7 +46,6 @@ export function ReaderBooks(props: { linkBook: string }) {
 
   const HEADER_HEIGHT = isFullScreen ? 50 : 60;
   const FOOTER_HEIGHT = isFullScreen ? 0 : 100;
-  const horizontalPadding = 15;
 
   useEffect(() => {
     setRenderBook(
@@ -94,26 +93,7 @@ export function ReaderBooks(props: { linkBook: string }) {
         >
           <Push />
         </main>
-
-        {!isFullScreen && (
-          <footer
-            style={{
-              position: "fixed",
-              bottom: 0,
-              left: 0,
-              right: 0,
-              height: FOOTER_HEIGHT,
-              paddingLeft: horizontalPadding,
-              paddingRight: horizontalPadding,
-              backgroundColor: theme.baseBackground,
-              zIndex: 1000,
-              overflow: "hidden",
-              boxSizing: "border-box",
-            }}
-          >
-            <FooterReader />
-          </footer>
-        )}
+        {!isFullScreen && <FooterReader />}
       </div>
     </div>
   );

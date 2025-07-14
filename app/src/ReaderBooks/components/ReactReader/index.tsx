@@ -34,7 +34,7 @@ export function Reader({ book, size, color, fontFamily, theme }: IReaderProps) {
   //============================================================
   const { location, setLocation, addTotalTime, setProgress } = useStoreBook();
   //@ts-expect-error&&&
-  const { innerHeight } = useInterface();
+  const { innerHeight, isFullScreen } = useInterface();
   const [startSession, setStartSession] = useState(Date.now());
   const [page, setPage] = useState<IReaderStatus>();
   const toc = useRef<NavItem[]>([]);
@@ -43,7 +43,7 @@ export function Reader({ book, size, color, fontFamily, theme }: IReaderProps) {
     container: {
       width: "100%",
       maxHeight: "1000px",
-      height: innerHeight - 179 + "px",
+      height: isFullScreen ? innerHeight + "px" : innerHeight - 179 + "px",
       background: theme.baseBackground,
       overflow: "hidden !important",
     },

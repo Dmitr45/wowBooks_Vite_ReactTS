@@ -15,16 +15,9 @@ export function ReaderBooks(props: { linkBook: string }) {
   const [theme, setTheme] = useState(ThemesObj.a);
 
   // @ts-expect-error TS2322
-  const { storeFont, storeFontSize, storeTheme, isFullScreen } = useInterface();
-
+  const { storeFont, storeFontSize, storeTheme, isFullScreen, innerHeight } =
+    useInterface();
   const [renderBook, setRenderBook] = useState(<>...</>);
-
-  useEffect(() => {
-    //  Убираем строку ввода адреса в браузере
-    if (navigator.userAgent.match(/Android/i)) {
-      window.scrollTo(0, 1);
-    }
-  }, []);
 
   useEffect(() => {
     setTheme(() => {
@@ -82,6 +75,7 @@ export function ReaderBooks(props: { linkBook: string }) {
         className={style.readerContainer}
         style={{
           backgroundColor: theme.baseBackground,
+          height: innerHeight,
         }}
       >
         {isFullScreen ? <MicroHeaderReader /> : <HeaderReader />}

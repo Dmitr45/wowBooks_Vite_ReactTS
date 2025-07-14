@@ -17,6 +17,7 @@ export interface IStoreInterface {
   decrementSize: () => void;
   isFullScreen: boolean;
   toggleScreen: () => void;
+  innerHeight: number;
 }
 
 export const useInterface = create(
@@ -43,6 +44,7 @@ export const useInterface = create(
           set((state: IStoreInterface) => ({
             isFullScreen: !state.isFullScreen,
           })),
+        innerHeight: window.innerHeight,
       } as IStoreInterface),
     {
       name: "storeInterface",

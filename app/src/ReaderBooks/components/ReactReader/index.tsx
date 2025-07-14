@@ -4,6 +4,7 @@ import { type Rendition, Contents, NavItem } from "epubjs";
 import { useStoreBook } from "../../store/storeBook";
 import { useMediaQuery } from "react-responsive";
 import { Fonts } from "../../fonts/fonts.ts";
+import { useInterface } from "../../store/storeInterface.ts";
 
 interface IReaderProps {
   book: string;
@@ -32,6 +33,8 @@ export function Reader({ book, size, color, fontFamily, theme }: IReaderProps) {
   const isMobile = useMediaQuery({ query: "(max-width: 600px)" });
   //============================================================
   const { location, setLocation, addTotalTime, setProgress } = useStoreBook();
+  //@ts-expect-error&&&
+  const { innerHeight } = useInterface();
   const [startSession, setStartSession] = useState(Date.now());
   const [page, setPage] = useState<IReaderStatus>();
   const toc = useRef<NavItem[]>([]);
@@ -40,7 +43,7 @@ export function Reader({ book, size, color, fontFamily, theme }: IReaderProps) {
     container: {
       width: "100%",
       maxHeight: "1000px",
-      height: "calc( 100vh - 180px)",
+      height: innerHeight - 179 + "px",
       background: theme.baseBackground,
       overflow: "hidden !important",
     },

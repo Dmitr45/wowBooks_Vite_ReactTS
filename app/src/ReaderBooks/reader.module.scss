@@ -49,10 +49,14 @@
   @media screen and (max-width: 768px) {
     width: 100%;
     min-width: 200px;
+    padding-left: 0px;
+    padding-right: 0px;
   }
   @media screen and (max-width: 380px) {
-    width: 380px;
-    min-width: 380px;
+    width: 100%;
+    min-width: 350px;
+    padding-left: 0px;
+    padding-right: 0px;
   }
 }
 

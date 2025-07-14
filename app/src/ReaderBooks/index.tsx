@@ -9,10 +9,13 @@ import { HeaderReader } from "./components/Header/Header";
 import { MicroHeaderReader } from "./components/Header/MicroHeader";
 import { Reader } from "./components/ReactReader";
 import { FooterReader } from "./components/Footer/Footer";
+import { MicroFooterReader } from "./components/Footer/MicroFooter";
+import { useMediaQuery } from "react-responsive";
 
 export function ReaderBooks(props: { linkBook: string }) {
   const [size, setSize] = useState<number>(16);
   const [theme, setTheme] = useState(ThemesObj.a);
+  const isMobile: boolean = useMediaQuery({ query: "(max-width: 600px)" });
 
   // @ts-expect-error TS2322
   const { storeFont, storeFontSize, storeTheme, isFullScreen, innerHeight } =
@@ -78,7 +81,15 @@ export function ReaderBooks(props: { linkBook: string }) {
           height: innerHeight,
         }}
       >
-        {isFullScreen ? <MicroHeaderReader /> : <HeaderReader />}
+        {isFullScreen ? (
+          isMobile ? (
+            ""
+          ) : (
+            <MicroHeaderReader />
+          )
+        ) : (
+          <HeaderReader />
+        )}
         <div
           className={style.readerContent}
           style={{
@@ -88,7 +99,15 @@ export function ReaderBooks(props: { linkBook: string }) {
         >
           <Push />
         </div>
-        {!isFullScreen && <FooterReader />}
+        {isFullScreen ? (
+          isMobile ? (
+            <MicroFooterReader />
+          ) : (
+            " "
+          )
+        ) : (
+          <FooterReader />
+        )}
       </div>
     </div>
   );

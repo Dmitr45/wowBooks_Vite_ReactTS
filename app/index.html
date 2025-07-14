@@ -7,6 +7,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0"
       height="device-height"
+      content="width=device-width,height=90%"
     />
     <meta title="Books" />
     <meta name="description" content="Books marketplace" />
@@ -15,14 +16,16 @@
     <title>Books</title>
   </head>
   <body>
-    <div
-      id="root"
-      style="display: flex; flex-direction: column; flex-wrap: nowrap"
-    ></div>
-    <noscript>
-      <h1>Books</h1>
-      <p>Читалка книг требует использование JavaScript.</p>
-    </noscript>
-    <script type="module" src="/src/main.tsx"></script>
+    <content>
+      <div
+        id="root"
+        style="display: flex; flex-direction: column; flex-wrap: nowrap"
+      ></div>
+      <noscript>
+        <h1>Books</h1>
+        <p>Читалка книг требует использование JavaScript.</p>
+      </noscript>
+      <script type="module" src="/src/main.tsx"></script>
+    </content>
   </body>
 </html>

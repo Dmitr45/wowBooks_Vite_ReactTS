@@ -43,9 +43,7 @@ export function FooterReader() {
             получать литкоины и прокачивать аккаунт.
           </span>
         </div>
-        <div className={styles.AppContainer}>
-          <img src="/AppStore.png" alt="App Store" />
-        </div>
+        <div className={styles.AppContainer}></div>
         <div className={styles.separatorRight}></div>
         <div
           className={`${styles.button} ${styles.buttonFooter}`}

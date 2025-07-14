@@ -151,12 +151,15 @@
   }
 }
 .AppContainer {
-  flex: 0 0 171px;
+  flex: 0 0 170px;
+  height: 76px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   transition: transform 0.2s;
+  background-image: url("/AppStore2.png");
+  background-size: auto;
 
   &:hover {
     transform: scale(1.05);

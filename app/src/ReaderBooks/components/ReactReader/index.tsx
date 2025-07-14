@@ -39,8 +39,8 @@ export function Reader({ book, size, color, fontFamily, theme }: IReaderProps) {
   const readerStyles: IReactReaderStyle = {
     container: {
       width: "100%",
-      maxHeight: "100%",
-      height: "100%",
+      maxHeight: "1000px",
+      height: "calc( 100vh - 180px)",
       background: theme.baseBackground,
       overflow: "hidden !important",
     },
@@ -89,11 +89,13 @@ export function Reader({ book, size, color, fontFamily, theme }: IReaderProps) {
       height: "100%",
       boxSizing: "border-box",
       overflow: "hidden",
+      maxWidth: "796px",
     },
     view: {
       margin: 0,
       padding: 0,
       width: "100%",
+      maxWidth: "796px",
       height: "100%",
       boxSizing: "border-box",
       overflow: "hidden",
@@ -184,11 +186,12 @@ export function Reader({ book, size, color, fontFamily, theme }: IReaderProps) {
             body: {
               fontFamily: fontFamily,
               margin: "0 !important",
-              padding: isMobile ? "0 10px" : "0 50px",
+              padding: isMobile ? "0 0 !important" : "0 0 !important",
               background: "transparent !important",
               color,
               textAlign: isMobile ? "left" : "left",
               overflow: "hidden",
+              maxWidth: isMobile ? "100%" : "796px",
             },
             h1: {
               textAlign: isMobile ? "center" : "center",
@@ -233,9 +236,9 @@ export function Reader({ book, size, color, fontFamily, theme }: IReaderProps) {
               fontFamily: fontFamily,
             },
             main: {
-              padding: isMobile ? "0 10px" : "0 50px",
+              padding: isMobile ? "0 0" : "0 0",
               margin: "0 auto",
-              maxWidth: isMobile ? "100%" : "800px",
+              maxWidth: isMobile ? "100%" : "796px",
               fontFamily: fontFamily,
               overflow: "hidden",
             },

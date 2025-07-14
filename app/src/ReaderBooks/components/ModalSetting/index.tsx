@@ -83,11 +83,11 @@ export function ModalSetting() {
         <div className={styles.sizeButtons}>
           <div
             onClick={() => {
-              incrementSize();
+              decrementSize();
             }}
             className={styles.buttonLeft + " " + styles.textBackground}
           >
-            <b>+A</b>
+            <b>-A</b>
           </div>
           <div className={styles.resultSize + " " + styles.textBackground}>
             {storeFontSize}
@@ -95,10 +95,10 @@ export function ModalSetting() {
           <div
             className={styles.buttonRight + " " + styles.textBackground}
             onClick={() => {
-              decrementSize();
+              incrementSize();
             }}
           >
-            <b>-A</b>
+            <b>+A</b>
           </div>
         </div>
       </div>

@@ -44,8 +44,8 @@ export function ReaderBooks(props: { linkBook: string }) {
     setSize(storeFontSize);
   }, [storeFontSize]);
 
-  const HEADER_HEIGHT = isFullScreen ? 50 : 60;
-  const FOOTER_HEIGHT = isFullScreen ? 0 : 100;
+  // const HEADER_HEIGHT = isFullScreen ? 50 : 60;
+  // const FOOTER_HEIGHT = isFullScreen ? 0 : 100;
 
   useEffect(() => {
     setRenderBook(
@@ -66,11 +66,8 @@ export function ReaderBooks(props: { linkBook: string }) {
   return (
     <div
       style={{
-        // width: "100%",
-        // height: "100%",
-        display: "flex",
-        flexDirection: "column",
-        height: "100vh",
+        width: "100%",
+        height: "100%",
         backgroundColor: theme.baseBackground,
       }}
     >
@@ -81,18 +78,15 @@ export function ReaderBooks(props: { linkBook: string }) {
         }}
       >
         {isFullScreen ? <MicroHeaderReader /> : <HeaderReader />}
-
-        <main
+        <div
+          className={style.readerContent}
           style={{
-            marginTop: HEADER_HEIGHT,
-            marginBottom: FOOTER_HEIGHT,
             flexGrow: 1,
-            overflowY: "hidden",
             backgroundColor: theme.baseBackground,
           }}
         >
           <Push />
-        </main>
+        </div>
         {!isFullScreen && <FooterReader />}
       </div>
     </div>

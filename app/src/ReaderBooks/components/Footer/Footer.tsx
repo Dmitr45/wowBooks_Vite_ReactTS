@@ -9,12 +9,17 @@ export function FooterReader() {
   return (
     <div className={styles.footerContainer}>
       <div className={styles.flexContainer}>
-        <div className={styles.bayContainer}>
-          <div className={styles.button + " " + styles.bay}>
-            <ByIcon />
+        <div style={{ width: "189px" }}>
+          <div className={styles.bayContainer}>
+            <div className={styles.button + " " + styles.bay}>
+              <ByIcon />
+            </div>
+            <div className={styles.bayText}>
+              <span className={styles.textBackground}>Купить книгу</span>
+            </div>
           </div>
-          <div className={styles.bayText}>
-            <span className={styles.textBackground}>Купить книгу</span>
+          <div className={`${styles.textBackground} ${styles.aboutCoin}`}>
+            Узнать о Литкоинах
           </div>
         </div>
         <div className={`${styles.button} ${styles.question}`}>

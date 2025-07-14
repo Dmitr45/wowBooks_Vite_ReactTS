@@ -72,12 +72,40 @@ export function Reader({ book, size, color, fontFamily, theme }: IReaderProps) {
     tocBackground: {},
     arrow: {},
     arrowHover: {},
-    titleArea: { display: "none" },
-    tocArea: { display: "none" },
+    titleArea: { display: "block" },
+    tocArea: {
+      // // Блок глав
+      // display: "block",
+      // position: "absolute",
+      // top: "100px",
+      // left: "0px",
+      // width: "100%",
+      // height: "500px",
+      // overflowY: "scroll",
+      // overflowX: "hidden",
+      // background: "#adadad",
+    },
 
     tocAreaButton: {},
-    tocButton: {},
-    tocButtonExpanded: {},
+    tocButton: {
+      // // кнопка открыть?
+      // background: "#fff",
+      // position: "static",
+      // display: "block",
+      // top: "50%",
+      // left: "50%",
+      // fontSize: "24px",
+      // height: "50px",
+      // width: "50px",
+    },
+    tocButtonExpanded: {
+      // // кнопка закрыть?
+      // display: "block",
+      // position: "static",
+      // width: "50px",
+      // height: "50px",
+      // background: "#ddd000",
+    },
     tocButtonBar: {},
     tocButtonBarTop: {},
     tocButtonBottom: {},
@@ -162,7 +190,7 @@ export function Reader({ book, size, color, fontFamily, theme }: IReaderProps) {
             });
           }
         }}
-        showToc={false}
+        showToc={true} // показывает оглавление
         epubOptions={{
           flow: "scrolled",
           manager: "continuous",

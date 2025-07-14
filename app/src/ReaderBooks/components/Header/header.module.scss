@@ -193,6 +193,9 @@
 
 .AppContainer {
   flex: 0 0 171px;
+  height: 70px;
+  background-image: url("/AppStore2.png");
+  background-size: cover;
   display: none;
   align-items: center;
   justify-content: center;

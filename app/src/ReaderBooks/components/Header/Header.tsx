@@ -40,9 +40,7 @@ export function HeaderReader() {
           <BeckIcon />
         </div>
 
-        <div className={styles.AppContainer}>
-          <img src="/AppStore.png" alt="App Store" />
-        </div>
+        <div className={styles.AppContainer}></div>
 
         <div
           className={`${styles.button} ${modalIsOpen ? styles.noActive : ""}`}

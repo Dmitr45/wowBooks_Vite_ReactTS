@@ -14,6 +14,7 @@ export function MicroHeaderReader() {
           onClick={() => {
             toggleScreen();
           }}
+          style={{ opacity: 0.2 }}
         >
           <TopIcon />
         </div>

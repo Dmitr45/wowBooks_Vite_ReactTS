@@ -20,6 +20,13 @@ export function ReaderBooks(props: { linkBook: string }) {
   const [renderBook, setRenderBook] = useState(<>...</>);
 
   useEffect(() => {
+    //  Убираем строку ввода адреса в браузере
+    if (navigator.userAgent.match(/Android/i)) {
+      window.scrollTo(0, 1);
+    }
+  }, []);
+
+  useEffect(() => {
     setTheme(() => {
       switch (storeTheme) {
         case "a":

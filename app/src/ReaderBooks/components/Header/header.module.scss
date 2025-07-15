@@ -49,7 +49,7 @@
     height: 56.3px;
     border-right: #634357 solid 2px;
 
-    @media (max-width: 759px) {
+    @media (max-width: 850px) {
       display: none;
     }
   }
@@ -82,7 +82,7 @@
       }
     }
 
-    @media (max-width: 759px) {
+    @media (max-width: 850px) {
       display: none;
     }
   }
@@ -102,18 +102,18 @@
     //font-weight: 600;
     //line-height: 40px;
   }
-  @media (max-width: 768px) {
+  @media (max-width: 850px) {
     font-size: 12px;
     font-weight: 600;
     line-height: 40px;
   }
-  @media (max-width: 759px) {
+  @media (max-width: 850px) {
     display: none;
   }
 }
 .titleGap {
   flex: 0 0 62px;
-  @media (max-width: 759px) {
+  @media (max-width: 850px) {
     display: none;
   }
 }
@@ -149,7 +149,7 @@
     padding: 0 calc((100% - 740px) / 2);
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 850px) {
     padding-left: 12px;
     padding-right: 12px;
   }
@@ -197,7 +197,7 @@
   }
 
   &.buttonDesk {
-    @media (max-width: 759px) {
+    @media (max-width: 850px) {
       display: none;
     }
   }
@@ -218,7 +218,7 @@
   justify-content: center;
   cursor: pointer;
 
-  @media (max-width: 759px) {
+  @media (max-width: 850px) {
     display: flex;
   }
 }
@@ -252,7 +252,7 @@
     left: calc(100% / 2 - 106px);
     width: 212px;
   }
-  @media (max-width: 759px) {
+  @media (max-width: 850px) {
     width: 212px;
     left: calc(100% / 2 - 106px);
   }
@@ -288,7 +288,7 @@
     font-weight: 600;
     line-height: 40px;
   }
-  @media (max-width: 759px) {
+  @media (max-width: 850px) {
     display: none;
   }
 }

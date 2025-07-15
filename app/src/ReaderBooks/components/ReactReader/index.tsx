@@ -34,10 +34,11 @@ export function Reader({ book, size, color, fontFamily, theme }: IReaderProps) {
   //============================================================
   const { location, setLocation, addTotalTime, setProgress } = useStoreBook();
   //@ts-expect-error&&&
-  const { innerHeight, isFullScreen } = useInterface();
+  const { innerHeight, isFullScreen, isTocOpen } = useInterface();
   const [startSession, setStartSession] = useState(Date.now());
   const [page, setPage] = useState<IReaderStatus>();
   const toc = useRef<NavItem[]>([]);
+
   //============================================================
   const readerStyles: IReactReaderStyle = {
     container: {
@@ -62,50 +63,65 @@ export function Reader({ book, size, color, fontFamily, theme }: IReaderProps) {
     readerArea: {
       margin: 0,
       padding: 0,
-
       height: "100%",
       overflow: "hidden !important",
     },
-    prev: {},
-    next: {},
-    toc: {},
-    tocBackground: {},
+    prev: {
+      display: "none", // скрывает кнопку назад
+    },
+    next: {
+      display: "none", // скрывает кнопку назад
+    },
+    toc: {
+      display: "block", // скрывает кнопку оглавления
+      position: "absolute",
+      top: "0px",
+      left: "0px",
+      width: "100%",
+      height: "100%",
+      zIndex: 1000,
+    },
+    tocBackground: {
+      // фон оглавления
+      background: "rgba(23, 6, 18, 1)",
+      position: "absolute",
+      top: "0px",
+      left: "0px",
+      width: "100%",
+      height: "100%",
+      zIndex: 1000,
+    },
     arrow: {},
     arrowHover: {},
-    titleArea: { display: "block" },
+    titleArea: {
+      display: "none", // скрывает заголовок
+      // фон заголовка
+    },
     tocArea: {
-      // // Блок глав
-      // display: "block",
-      // position: "absolute",
-      // top: "100px",
-      // left: "0px",
-      // width: "100%",
-      // height: "500px",
-      // overflowY: "scroll",
-      // overflowX: "hidden",
-      // background: "#adadad",
+      // Блок глав
+      display: "block", // isTocOpen ? "block" : "none",
+      position: "absolute",
+      top: isTocOpen ? "95px" : "-100%",
+      padding: "160px",
+      left: "5px",
+      boxShadow: "0px -40px rgba(23, 6, 18, 1)",
+      width: "calc(100% - 10px)",
+      height: "500px",
+      overflowY: "scroll",
+      overflowX: "hidden",
+      background: theme.baseBackground,
+      zIndex: 1000,
+      color: theme.baseColor,
+      fontFamily: fontFamily,
+      border: "3px solid #634357",
+      backdropFilter: "blur(6.8px)",
+      borderBottomRightRadius: "1.75rem",
+      borderBottomLeftRadius: "1.75rem",
+      transition: "top 0.5s ease-out",
     },
-
     tocAreaButton: {},
-    tocButton: {
-      // // кнопка открыть?
-      // background: "#fff",
-      // position: "static",
-      // display: "block",
-      // top: "50%",
-      // left: "50%",
-      // fontSize: "24px",
-      // height: "50px",
-      // width: "50px",
-    },
-    tocButtonExpanded: {
-      // // кнопка закрыть?
-      // display: "block",
-      // position: "static",
-      // width: "50px",
-      // height: "50px",
-      // background: "#ddd000",
-    },
+    tocButton: {},
+    tocButtonExpanded: {},
     tocButtonBar: {},
     tocButtonBarTop: {},
     tocButtonBottom: {},

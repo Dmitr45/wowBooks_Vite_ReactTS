@@ -321,6 +321,7 @@
 
   &.buttonFooter {
     display: none;
+    transform: rotate(180deg);
 
     @media (max-width: 759px) {
       display: flex;

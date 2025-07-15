@@ -3,7 +3,6 @@ import Modal from "react-modal";
 import styles from "./header.module.scss";
 import { Timer } from "./Timer.tsx";
 import { Coin } from "./Coin.tsx";
-
 import { useInterface } from "../../store/storeInterface";
 import { useStoreBook } from "../../store/storeBook";
 import {
@@ -20,6 +19,7 @@ import {
 } from "../Svg/icon";
 import { ModalSetting } from "../ModalSetting/";
 import { ProgressBar } from "../ProgressBar/index.tsx";
+import { MdOutlineToc } from "react-icons/md";
 
 export function HeaderReader() {
   const [modalIsOpen, setModalIsOpen] = useState(false);
@@ -31,7 +31,7 @@ export function HeaderReader() {
   };
 
   //@ts-expect-error&&&
-  const { toggleScreen } = useInterface();
+  const { toggleScreen, toggleToc } = useInterface();
   const { resetTotalTime, titleChapter, progress } = useStoreBook();
 
   //================HOVER++++++++++++++++++++++++++++++++++
@@ -75,6 +75,15 @@ export function HeaderReader() {
           onMouseLeave={() => setHoverSettingsIcon(false)}
         >
           {hoverSettingsIcon ? <SettingsIconHover /> : <SettingsIcon />}
+        </div>
+        <div
+          className={`${styles.button}`}
+          style={{ fontSize: "28px", color: "#c4a1b9" }}
+          onClick={() => {
+            toggleToc();
+          }}
+        >
+          <MdOutlineToc />
         </div>
         <div className={styles.titleGap}></div>
         <div className={styles.headerTitle + " " + styles.textBackground}>

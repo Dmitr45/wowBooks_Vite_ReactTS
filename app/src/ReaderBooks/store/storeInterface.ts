@@ -18,6 +18,8 @@ export interface IStoreInterface {
   isFullScreen: boolean;
   toggleScreen: () => void;
   innerHeight: number;
+  isTocOpen: false;
+  toggleToc: () => void;
 }
 
 export const useInterface = create(
@@ -44,6 +46,9 @@ export const useInterface = create(
           set((state: IStoreInterface) => ({
             isFullScreen: !state.isFullScreen,
           })),
+        isTocOpen: false,
+        toggleToc: () =>
+          set((state: IStoreInterface) => ({ isTocOpen: !state.isTocOpen })),
         innerHeight: window.innerHeight,
       } as IStoreInterface),
     {

@@ -48,6 +48,8 @@
     flex: 0 1 1px;
     height: 56.3px;
     border-right: #634357 solid 2px;
+    padding-left: 14px;
+    margin-right: 14px;
 
     @media (max-width: 850px) {
       display: none;
@@ -113,6 +115,7 @@
 }
 .titleGap {
   flex: 0 0 62px;
+
   @media (max-width: 850px) {
     display: none;
   }
@@ -176,8 +179,8 @@
 }
 
 .button {
-  flex: 0 0 35px;
-  height: 35px;
+  flex: 0 0 33px;
+  height: 33px;
   border: 1.5px solid #714a63;
   border-radius: 50px;
   display: flex;

@@ -6,7 +6,18 @@ import { Coin } from "./Coin.tsx";
 
 import { useInterface } from "../../store/storeInterface";
 import { useStoreBook } from "../../store/storeBook";
-import { SettingsIcon, BeckIcon, TopIcon, ClockIcon, LIcon } from "../Svg/icon";
+import {
+  SettingsIcon,
+  SettingsIconHover,
+  BeckIcon,
+  BeckIconHover,
+  TopIcon,
+  TopIconHover,
+  ClockIcon,
+  ClockIconHover,
+  LIcon,
+  LIconHover,
+} from "../Svg/icon";
 import { ModalSetting } from "../ModalSetting/";
 import { ProgressBar } from "../ProgressBar/index.tsx";
 
@@ -23,6 +34,15 @@ export function HeaderReader() {
   const { toggleScreen } = useInterface();
   const { resetTotalTime, titleChapter, progress } = useStoreBook();
 
+  //================HOVER++++++++++++++++++++++++++++++++++
+  const [hoverTopIcon, setHoverTopIcon] = useState<boolean>(false);
+  const [hoverBeckIcon, setHoverBeckIcon] = useState<boolean>(false);
+  const [hoverClockIcon, setHoverClockIcon] = useState<boolean>(false);
+  const [hoverLIcon, setHoverLIcon] = useState<boolean>(false);
+  const [hoverSettingsIcon, setHoverSettingsIcon] = useState<boolean>(false);
+
+  //+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
   return (
     <div className={styles.headerContainer}>
       <div className={styles.flexContainer}>
@@ -31,13 +51,19 @@ export function HeaderReader() {
           onClick={() => {
             toggleScreen();
           }}
+          onMouseEnter={() => setHoverTopIcon(true)}
+          onMouseLeave={() => setHoverTopIcon(false)}
         >
-          <TopIcon />
+          {hoverTopIcon ? <TopIconHover /> : <TopIcon />}
         </div>
         <div className={styles.separator}></div>
 
-        <div className={styles.button}>
-          <BeckIcon />
+        <div
+          className={styles.button}
+          onMouseEnter={() => setHoverBeckIcon(true)}
+          onMouseLeave={() => setHoverBeckIcon(false)}
+        >
+          {hoverBeckIcon ? <BeckIconHover /> : <BeckIcon />}
         </div>
 
         <div className={styles.AppContainer}></div>
@@ -45,8 +71,10 @@ export function HeaderReader() {
         <div
           className={`${styles.button} ${modalIsOpen ? styles.noActive : ""}`}
           onClick={modalIsOpen ? closeModal : openModal}
+          onMouseEnter={() => setHoverSettingsIcon(true)}
+          onMouseLeave={() => setHoverSettingsIcon(false)}
         >
-          <SettingsIcon />
+          {hoverSettingsIcon ? <SettingsIconHover /> : <SettingsIcon />}
         </div>
         <div className={styles.titleGap}></div>
         <div className={styles.headerTitle + " " + styles.textBackground}>
@@ -54,16 +82,25 @@ export function HeaderReader() {
         </div>
 
         <div className={styles.clock}>
-          <div className={styles.button} onClick={resetTotalTime}>
-            <ClockIcon />
+          <div
+            className={styles.button}
+            onClick={resetTotalTime}
+            onMouseEnter={() => setHoverClockIcon(true)}
+            onMouseLeave={() => setHoverClockIcon(false)}
+          >
+            {hoverClockIcon ? <ClockIconHover /> : <ClockIcon />}
           </div>
           <span>
             <Timer />
           </span>
         </div>
         <div className={styles.licon}>
-          <div className={styles.button}>
-            <LIcon />
+          <div
+            className={styles.button}
+            onMouseEnter={() => setHoverLIcon(true)}
+            onMouseLeave={() => setHoverLIcon(false)}
+          >
+            {hoverLIcon ? <LIconHover /> : <LIcon />}
           </div>
           <span>
             <Coin />

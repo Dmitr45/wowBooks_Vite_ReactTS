@@ -187,13 +187,11 @@
   background: linear-gradient(180deg, #7a4d6a 0%, #4f2d44 100%);
   cursor: pointer;
   transition: border 0.2s;
+  box-shadow: 0 0 0 3px #2e1825, 0 0 0 4px #764865;
 
   &:hover {
-    // opacity: 0.7;
-    border: 1.5px solid rgb(221, 221, 221);
-    svg defs linearGradient stop {
-      stop-color: white;
-    }
+    background: linear-gradient(180deg, #a2829a 0%, #4f2d44 100%);
+    box-shadow: 0 0 0 3px #2e1825, 0 0 0 4px #a2829a;
   }
 
   &.buttonDesk {

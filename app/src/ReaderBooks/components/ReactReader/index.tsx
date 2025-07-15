@@ -245,6 +245,11 @@ export function Reader({ book, size, color, fontFamily, theme }: IReaderProps) {
               textAlign: isMobile ? "left" : "left",
               fontFamily: fontFamily,
             },
+            a: {
+              textDecoration: "none",
+              color: "#291521",
+              fontWeight: "700",
+            },
             div: {
               textAlign: isMobile ? "left" : "left",
               fontFamily: fontFamily,

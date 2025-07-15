@@ -31,18 +31,18 @@
   flex-wrap: nowrap;
   overflow-y: "hidden";
 
-  @media screen and (max-width: 1440px) {
+  @media screen and (max-width: 1439px) {
     width: 1180px;
     padding-left: 15px;
     padding-right: 15px;
   }
-  @media screen and (max-width: 1180px) {
+  @media screen and (max-width: 1179px) {
     width: 960px;
     padding-left: 20px;
     padding-right: 20px;
   }
-  @media screen and (max-width: 960px) {
-    width: 768px;
+  @media screen and (max-width: 959px) {
+    width: 100%;
     padding-left: 12px;
     padding-right: 12px;
   }
@@ -66,13 +66,15 @@
   width: 796px;
   z-index: 0;
 
-  @media (max-width: 960px) {
+  @media (max-width: 959px) {
     width: 100%;
-    padding: 27px 41px 0px 41px;
+    height: calc(100% - 27px);
+    padding: 0 41px 0px 41px;
   }
   @media (max-width: 795px) {
     width: 100%;
-    padding: 27px 28px 0px 28px;
+    height: calc(100% - 27px);
+    padding: 0 28px 0px 28px;
   }
 }
 

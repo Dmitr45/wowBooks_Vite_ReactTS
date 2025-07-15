@@ -9,7 +9,7 @@ export function FooterReader() {
   return (
     <div className={styles.footerContainer}>
       <div className={styles.flexContainer}>
-        <div style={{ width: "189px" }}>
+        <div className={styles.firstColumn} style={{ width: "189px" }}>
           <div className={styles.bayContainer}>
             <div className={styles.button + " " + styles.bay}>
               <ByIcon />
@@ -28,19 +28,16 @@ export function FooterReader() {
         <div className={styles.infoContainer}>
           <div className={`${styles.textBackground} ${styles.topText}`}>
             Во время чтения вы могли бы заработать:{" "}
-            <span className={styles.coinCount}>
+            <div className={styles.coinCount}>
               <Coin />
-            </span>
-            <img className={styles.coin} src="/coin.png" alt="Coin" />
+            </div>
           </div>
           <div className={`${styles.textBackground} ${styles.textPhone}`}>
-            Читая в приложении <b>WoW Books</b> вы бы заработали:{" "}
-            <span className={styles.noWrap}>
-              <span className={styles.coinCount}>
-                <Coin />
-              </span>
-              <img className={styles.coin} src="/coin.png" alt="Coin" />
-            </span>
+            Читая в приложении <b>WoW Books</b> <br />
+            вы бы заработали:{" "}
+            <div className={styles.coinCount}>
+              <Coin />
+            </div>
           </div>
           <div className={styles.separator}></div>
           <span className={`${styles.textBackground} ${styles.bottomText}`}>

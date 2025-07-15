@@ -18,6 +18,13 @@
   backdrop-filter: blur(6.8px);
   border-bottom-right-radius: 1.75rem;
   border-bottom-left-radius: 1.75rem;
+
+  @media screen and (max-width: 959px) {
+    flex: 0 0 83px;
+    margin: 0 auto;
+    width: calc(100% - 28px);
+  }
+
   .flexContainer {
     display: flex;
     flex-direction: row;
@@ -33,7 +40,7 @@
     height: 56.3px;
     border-right: #634357 solid 2px;
 
-    @media (max-width: 530px) {
+    @media (max-width: 759px) {
       display: none;
     }
   }
@@ -66,7 +73,7 @@
       }
     }
 
-    @media (max-width: 550px) {
+    @media (max-width: 759px) {
       display: none;
     }
   }
@@ -80,23 +87,24 @@
   text-align: center;
   text-wrap: nowrap;
   overflow: hidden;
-  @media (max-width: 960px) {
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 40px;
+  @media (max-width: 959px) {
+    padding-bottom: 10px;
+    //font-size: 16px;
+    //font-weight: 600;
+    //line-height: 40px;
   }
   @media (max-width: 768px) {
     font-size: 12px;
     font-weight: 600;
     line-height: 40px;
   }
-  @media (max-width: 700px) {
+  @media (max-width: 759px) {
     display: none;
   }
 }
 .titleGap {
   flex: 0 0 62px;
-  @media (max-width: 700px) {
+  @media (max-width: 759px) {
     display: none;
   }
 }
@@ -180,7 +188,7 @@
   }
 
   &.buttonDesk {
-    @media (max-width: 530px) {
+    @media (max-width: 759px) {
       display: none;
     }
   }
@@ -201,7 +209,7 @@
   justify-content: center;
   cursor: pointer;
 
-  @media (max-width: 550px) {
+  @media (max-width: 759px) {
     display: flex;
   }
 }
@@ -230,17 +238,14 @@
   left: calc(100% / 2 - 216px);
   width: 433px;
   height: 24px;
-  @media (max-width: 960px) {
-    top: 34px;
-    left: calc(100% / 2 - 108px);
-    width: 217px;
+  @media (max-width: 959px) {
+    top: 75px;
+    left: calc(100% / 2 - 106px);
+    width: 212px;
   }
-  @media (max-width: 768px) {
-    width: 142px;
-    left: calc(100% / 2 - 71px);
-    @media (max-width: 700px) {
-      top: 74px;
-    }
+  @media (max-width: 759px) {
+    width: 212px;
+    left: calc(100% / 2 - 106px);
   }
 }
 .progressBar {
@@ -256,7 +261,7 @@
     width: 217px;
   }
   @media (max-width: 768px) {
-    width: 142px;
+    width: 212px;
   }
 }
 .textProgress {
@@ -269,11 +274,12 @@
   -webkit-background-clip: text;
   background-clip: text;
   @media (max-width: 960px) {
+    display: none;
     font-size: 14px;
     font-weight: 600;
     line-height: 40px;
   }
-  @media (max-width: 700px) {
+  @media (max-width: 759px) {
     display: none;
   }
 }

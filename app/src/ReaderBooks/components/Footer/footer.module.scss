@@ -4,15 +4,14 @@
   flex: 0 1 96px;
   z-index: 1000;
   width: 100%;
-  padding-left: 68px;
-  padding-right: 68px;
-  padding-bottom: 0px;
+
   background: radial-gradient(
     76.09% 100% at 50% 0,
     rgba(57, 33, 48, 1) 0,
     rgba(23, 6, 18, 1) 100%
   );
-
+  padding-left: 13px;
+  padding-right: 13px;
   border-right: 2px solid #634357;
   border-top: 2px solid #634357;
   border-left: 2px solid #634357;
@@ -21,12 +20,12 @@
   border-top-left-radius: 1.75rem;
 
   @media (max-width: 1180px) {
-    padding-left: 0;
-    padding-right: 0;
+    flex: 0 1 96px;
   }
-
-  @media (max-width: 560px) {
-    flex: 0;
+  @media (max-width: 959px) {
+    flex: 0 1 96px;
+    margin: 0 auto;
+    width: calc(100% - 28px);
   }
 
   .flexContainer {
@@ -38,73 +37,70 @@
     padding: 10px;
     gap: 20px;
 
-    @media (max-width: 1180px) {
-      padding-left: 15px;
-      padding-right: 15px;
-    }
-
-    @media (max-width: 660px) {
+    @media (max-width: 759px) {
+      gap: 10px;
       padding-left: 23px;
       padding-right: 23px;
       padding-bottom: 15px;
     }
-
-    @media (max-width: 530px) {
-      padding: 13px 23px;
-      padding-bottom: 60px;
-    }
   }
 }
-.bayContainer {
-  position: relative;
-  flex: 0 0 189px;
-  height: 48px;
-  background-color: #271220;
-  border-radius: 35px;
-  padding: 5px;
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 100%;
-  color: #f1c4e2;
-  border: 1.5px solid #714a63;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  cursor: pointer;
-
-  .bay {
-    flex: 0 0 38px;
-    height: 38px;
+.firstColumn {
+  width: 189px;
+  @media (max-width: 759px) {
+    display: none;
+  }
+  .bayContainer {
+    position: relative;
+    flex: 0 0 189px;
+    height: 48px;
+    background-color: #271220;
+    border-radius: 35px;
+    padding: 5px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 100%;
+    color: #f1c4e2;
+    border: 1.5px solid #714a63;
     display: flex;
     align-items: center;
-    justify-content: center;
-  }
-  .bayText {
-    flex: 1 1 100%;
-    text-align: center;
-    & span {
-      transition: color 0.2s;
-    }
-  }
+    justify-content: space-between;
+    cursor: pointer;
 
-  &:hover {
-    border: 1.5px solid #ab7999;
-
-    .bayText span {
-      color: white;
+    .bay {
+      flex: 0 0 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .button {
-      svg:first-child defs linearGradient stop {
-        stop-color: white;
+    .bayText {
+      flex: 1 1 100%;
+      text-align: center;
+      & span {
+        transition: color 0.2s;
       }
     }
+
+    &:hover {
+      border: 1.5px solid #ab7999;
+
+      .bayText span {
+        color: white;
+      }
+      .button {
+        svg:first-child defs linearGradient stop {
+          stop-color: white;
+        }
+      }
+    }
+
+    & .button:hover {
+      opacity: 1;
+    }
   }
 
-  & .button:hover {
-    opacity: 1;
-  }
-
-  @media (max-width: 660px) {
+  @media (max-width: 759px) {
     display: none;
   }
 }
@@ -116,8 +112,9 @@
   justify-content: center;
   gap: 9px;
   max-width: 407px;
+  height: 72px;
 
-  @media (max-width: 660px) {
+  @media (max-width: 759px) {
     align-items: start;
   }
 
@@ -127,7 +124,7 @@
     line-height: 100%;
     text-align: left;
 
-    @media (max-width: 660px) {
+    @media (max-width: 759px) {
       text-align: start;
     }
   }
@@ -145,7 +142,7 @@
     width: 100%;
     border-bottom: 1px solid #634357;
 
-    @media (max-width: 960px) {
+    @media (max-width: 959px) {
       display: none;
     }
   }
@@ -165,7 +162,7 @@
     transform: scale(1.05);
   }
 
-  @media (max-width: 530px) {
+  @media (max-width: 759px) {
     display: none;
   }
 }
@@ -176,11 +173,21 @@
   background-clip: text;
   -webkit-background-clip: text;
 
-  span.coinCount {
-    display: inline;
+  .coinCount {
+    display: inline-block;
     color: #ffc44b;
     font-size: 16px;
-    // font-weight: 600;
+    width: 45px;
+    text-align: left;
+    position: relative;
+    &::after {
+      position: absolute;
+      right: 0px;
+      content: url("/coin.png");
+    }
+    @media (max-width: 759px) {
+      font-size: 14px;
+    }
   }
 
   img.coin {
@@ -190,16 +197,25 @@
   }
 
   &.topText {
-    @media (max-width: 960px) {
+    width: 407px;
+    @media (max-width: 1180px) {
+      display: block;
+      width: 407px;
+    }
+    @media (max-width: 959px) {
       display: none;
     }
   }
 
   &.textPhone {
+    margin: 0 auto;
     display: none;
+    width: 407px;
+    font-size: 16px;
+    font-weight: 500;
+    text-align: center;
     line-height: 135%;
-    max-width: 295px;
-    text-align: left;
+
     b {
       font-weight: 600;
 
@@ -208,36 +224,55 @@
       }
     }
 
-    @media (max-width: 960px) {
+    @media (max-width: 959px) {
       display: block;
+      width: 407px;
     }
 
-    @media (max-width: 660px) {
-      max-width: 202px;
+    @media (max-width: 860px) {
+      max-width: 312px;
     }
-
-    @media (max-width: 416px) {
+    @media (max-width: 759px) {
+      max-width: 190px;
       font-size: 14px;
-      margin-right: -15px;
+      line-height: 170%;
+      text-align: left;
     }
   }
 
   &.bottomText {
-    @media (max-width: 960px) {
+    font-size: 14px;
+    font-weight: 400;
+    text-align: left;
+    @media (max-width: 959px) {
       display: none;
-      text-align: left;
     }
   }
 }
 
 .aboutCoin {
-  margin-top: 8px;
+  width: 150px;
+  height: 14px;
+  margin: 8px auto 0 auto;
   font-size: 14px;
   font-weight: 500;
+  line-height: 13px;
   text-decoration: underline;
   cursor: pointer;
   text-align: center;
-  border-bottom: 1px solid linear-gradient(180deg, #f1c4e2 0%, #af809f 100%);
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(180deg, #f1c4e2 0%, #af809f 100%);
+  -moz-border-image: -moz-linear-gradient(180deg, #f1c4e2 0%, #af809f 100%);
+  -webkit-border-image: -webkit-linear-gradient(
+    180deg,
+    #f1c4e2 0%,
+    #af809f 100%
+  );
+  border-image-slice: 1;
+  border-width: 1px;
+  @media (max-width: 759px) {
+    display: none;
+  }
 }
 
 .noWrap {
@@ -249,7 +284,7 @@
   width: 3px;
   border-bottom: 56px solid #634357;
 
-  @media (max-width: 530px) {
+  @media (max-width: 759px) {
     display: block;
   }
 }
@@ -278,7 +313,7 @@
       transform: rotate(180deg);
     }
 
-    @media (max-width: 530px) {
+    @media (max-width: 759px) {
       display: flex;
     }
   }
@@ -286,7 +321,7 @@
   &.question {
     display: none;
 
-    @media (max-width: 660px) {
+    @media (max-width: 759px) {
       display: flex;
     }
   }

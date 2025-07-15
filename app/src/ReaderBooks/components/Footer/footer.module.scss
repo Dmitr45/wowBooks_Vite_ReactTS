@@ -27,6 +27,11 @@
     margin: 0 auto;
     width: calc(100% - 28px);
   }
+  @media (max-width: 759px) {
+    width: calc(100% - 10px);
+    padding-left: 13px;
+    padding-right: 13px;
+  }
 
   .flexContainer {
     display: flex;

@@ -24,6 +24,11 @@
     margin: 0 auto;
     width: calc(100% - 28px);
   }
+  @media screen and (max-width: 759px) {
+    flex: 0 0 83px;
+    margin: 0 auto;
+    width: calc(100% - 10px);
+  }
 
   .flexContainer {
     display: flex;
@@ -34,6 +39,10 @@
     padding-left: 27px;
     padding-right: 27px;
     gap: 13px;
+    @media (max-width: 759px) {
+      padding-left: 23px;
+      padding-right: 23px;
+    }
   }
   .separator {
     flex: 0 1 1px;
